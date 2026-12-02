@@ -491,26 +491,97 @@
                 </section>
 
                 <!-- Add Shipping Form -->
-                <div id="shipping-form-modal" class="modal" style="display: none;">
-                    <div class="modal-content">
-                        <span class="close">&times;</span>
-                        <h3 data-translate="add_product">Add Shipping Method</h3>
+                <div id="shipping-form-modal" class="modal shipping-editor-modal" style="display: none;">
+                    <div class="modal-content shipping-editor">
+                        <header class="campaign-editor-header">
+                            <div>
+                                <span class="section-kicker">Fulfillment / Delivery editor</span>
+                                <h3>Add shipping method</h3>
+                                <p>Define a clear delivery promise for your customers.</p>
+                            </div>
+                            <button type="button" class="close campaign-editor-close" aria-label="Close shipping editor">&times;</button>
+                        </header>
+
                         <form id="shipping-form">
-                            <div class="form-group">
-                                <label data-translate="shipping_method_name">Name</label>
-                                <input type="text" id="shipping-name" required>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label data-translate="shipping_price">Price</label>
-                                    <input type="number" id="shipping-price" step="0.01" required>
+                            <div class="shipping-editor-layout">
+                                <div class="shipping-editor-main">
+                                    <section class="editor-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">01</span>
+                                            <div><h4>Delivery service</h4><p>Use a simple name customers will immediately understand.</p></div>
+                                        </div>
+                                        <div class="form-group shipping-name-field">
+                                            <label data-translate="shipping_method_name">Method name</label>
+                                            <div class="shipping-name-input"><i class="fa-solid fa-truck-fast"></i><input type="text" id="shipping-name" maxlength="60" placeholder="Express delivery" required></div>
+                                            <small class="field-hint">Examples: Standard delivery, Express delivery, Store pickup.</small>
+                                        </div>
+                                    </section>
+
+                                    <section class="editor-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">02</span>
+                                            <div><h4>Rate and timeline</h4><p>Set the delivery charge and expected transit time.</p></div>
+                                        </div>
+                                        <div class="form-row shipping-rate-row">
+                                            <div class="form-group input-with-prefix">
+                                                <label data-translate="shipping_price">Customer price</label>
+                                                <span>€</span><input type="number" id="shipping-price" min="0" step="0.01" placeholder="5.00" required>
+                                                <small class="field-hint">Enter 0 for complimentary delivery.</small>
+                                            </div>
+                                            <div class="form-group input-with-suffix">
+                                                <label data-translate="estimated_days">Estimated delivery</label>
+                                                <input type="number" id="shipping-days" min="1" step="1" placeholder="3" required><span>days</span>
+                                                <small class="field-hint">Use the realistic maximum transit time.</small>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    <section class="editor-card shipping-guidance-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">03</span>
+                                            <div><h4>Delivery promise</h4><p>Clear expectations reduce checkout abandonment and support requests.</p></div>
+                                        </div>
+                                        <div class="shipping-principles">
+                                            <div><i class="fa-solid fa-clock"></i><span><strong>Be realistic</strong><small>Promise a timeline your fulfillment team can consistently meet.</small></span></div>
+                                            <div><i class="fa-solid fa-tag"></i><span><strong>Be transparent</strong><small>Show the complete customer-facing delivery price.</small></span></div>
+                                            <div><i class="fa-solid fa-box"></i><span><strong>Be specific</strong><small>Use a distinct name for every available service level.</small></span></div>
+                                        </div>
+                                    </section>
                                 </div>
-                                <div class="form-group">
-                                    <label data-translate="estimated_days">Estimated Days</label>
-                                    <input type="number" id="shipping-days" required>
-                                </div>
+
+                                <aside class="shipping-editor-aside">
+                                    <section class="shipping-preview-panel">
+                                        <span class="section-kicker">Checkout preview</span>
+                                        <div class="shipping-preview-card">
+                                            <span class="shipping-preview-radio"><i></i></span>
+                                            <span class="shipping-preview-icon"><i class="fa-solid fa-truck-fast"></i></span>
+                                            <span class="shipping-preview-copy">
+                                                <strong id="shipping-preview-name">Express delivery</strong>
+                                                <small id="shipping-preview-days">Delivered in 3 days</small>
+                                            </span>
+                                            <strong id="shipping-preview-price">€5.00</strong>
+                                        </div>
+                                        <p>This is how the method will appear during checkout.</p>
+                                    </section>
+                                    <div class="shipping-summary-card">
+                                        <span class="section-kicker">Service summary</span>
+                                        <div><span>Method status</span><strong><i></i> Active</strong></div>
+                                        <div><span>Rate type</span><strong id="shipping-preview-rate-type">Paid delivery</strong></div>
+                                        <div><span>Transit estimate</span><strong id="shipping-preview-summary-days">3 days</strong></div>
+                                    </div>
+                                    <div class="editor-readiness">
+                                        <div><i class="fa-solid fa-circle-check"></i><span><strong>Fulfillment quality guide</strong><small>Confirm pricing and transit times before making this method available.</small></span></div>
+                                    </div>
+                                </aside>
                             </div>
-                            <button type="submit" class="btn btn-primary" data-translate="save">Save</button>
+
+                            <footer class="product-editor-actions shipping-editor-actions">
+                                <p><i class="fa-solid fa-shield-halved"></i> Delivery settings are validated before creation.</p>
+                                <div>
+                                    <button type="button" class="btn btn-secondary shipping-cancel-btn">Cancel</button>
+                                    <button type="submit" class="btn btn-primary"><span data-translate="save">Create method</span> <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </footer>
                         </form>
                     </div>
                 </div>

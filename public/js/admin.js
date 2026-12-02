@@ -81,6 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('add-shipping-btn')?.addEventListener('click', () => {
     document.getElementById('shipping-form').reset();
+    resetShippingEditor();
     document.getElementById('shipping-form-modal').style.display = 'block';
   });
 
@@ -91,8 +92,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelector('.coupon-cancel-btn')?.addEventListener('click', () => {
     document.getElementById('coupon-form-modal').style.display = 'none';
   });
+  document.querySelector('.shipping-cancel-btn')?.addEventListener('click', () => {
+    document.getElementById('shipping-form-modal').style.display = 'none';
+  });
   setupProductMediaPreviews();
   setupCouponEditor();
+  setupShippingEditor();
 
   document.querySelectorAll('.quick-action-list button').forEach(button => {
     button.addEventListener('click', () => openAdminSection(button.dataset.target));
@@ -240,6 +245,39 @@ function resetCouponEditor() {
   if (percentageChoice) percentageChoice.checked = true;
   updateCouponEditorType('percentage');
   updateCouponPreview();
+}
+
+function setupShippingEditor() {
+  ['shipping-name', 'shipping-price', 'shipping-days'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', updateShippingPreview);
+  });
+}
+
+function updateShippingPreview() {
+  const name = document.getElementById('shipping-name')?.value.trim() || 'Express delivery';
+  const priceValue = document.getElementById('shipping-price')?.value;
+  const daysValue = document.getElementById('shipping-days')?.value || '3';
+  const price = priceValue === '' || priceValue === undefined ? 5 : Number(priceValue);
+  const formattedPrice = price === 0
+    ? 'Free'
+    : new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(price);
+  const dayLabel = `${daysValue} ${Number(daysValue) === 1 ? 'day' : 'days'}`;
+
+  const previewName = document.getElementById('shipping-preview-name');
+  const previewDays = document.getElementById('shipping-preview-days');
+  const previewPrice = document.getElementById('shipping-preview-price');
+  const previewRateType = document.getElementById('shipping-preview-rate-type');
+  const previewSummaryDays = document.getElementById('shipping-preview-summary-days');
+
+  if (previewName) previewName.textContent = name;
+  if (previewDays) previewDays.textContent = `Delivered in ${dayLabel}`;
+  if (previewPrice) previewPrice.textContent = formattedPrice;
+  if (previewRateType) previewRateType.textContent = price === 0 ? 'Complimentary' : 'Paid delivery';
+  if (previewSummaryDays) previewSummaryDays.textContent = dayLabel;
+}
+
+function resetShippingEditor() {
+  updateShippingPreview();
 }
 
 async function handleLogin(e) {
@@ -627,6 +665,21 @@ async function loadShippingMethods() {
 
 async function handleShippingSubmit(e) {
   e.preventDefault();
+  const name = document.getElementById('shipping-name').value.trim();
+  const price = parseFloat(document.getElementById('shipping-price').value);
+  const estimatedDays = parseInt(document.getElementById('shipping-days').value, 10);
+  if (!name) {
+    alert('Enter a name for the shipping method.');
+    return;
+  }
+  if (!Number.isFinite(price) || price < 0) {
+    alert('Shipping price must be zero or greater.');
+    return;
+  }
+  if (!Number.isInteger(estimatedDays) || estimatedDays < 1) {
+    alert('Estimated delivery must be at least one day.');
+    return;
+  }
 
   try {
     const response = await fetch('/api/shipping-methods', {
@@ -636,9 +689,9 @@ async function handleShippingSubmit(e) {
         'Authorization': `Bearer ${adminToken}`
       },
       body: JSON.stringify({
-        name: document.getElementById('shipping-name').value,
-        price: parseFloat(document.getElementById('shipping-price').value),
-        estimated_days: parseInt(document.getElementById('shipping-days').value)
+        name,
+        price,
+        estimated_days: estimatedDays
       })
     });
 
