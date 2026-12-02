@@ -45,7 +45,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const addProductBtn = document.getElementById('add-product-btn');
   if (addProductBtn) {
     addProductBtn.addEventListener('click', () => {
-      document.getElementById('product-form').reset();
+      const productForm = document.getElementById('product-form');
+      productForm.reset();
+      delete productForm.dataset.productId;
+      resetProductMediaPreviews();
       document.getElementById('product-form-title').textContent = t('add_product');
       document.getElementById('product-form-modal').style.display = 'block';
     });
@@ -81,6 +84,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('generate-products-btn')?.addEventListener('click', generateProducts);
+  document.querySelector('.product-cancel-btn')?.addEventListener('click', () => {
+    document.getElementById('product-form-modal').style.display = 'none';
+  });
+  setupProductMediaPreviews();
 
   document.querySelectorAll('.quick-action-list button').forEach(button => {
     button.addEventListener('click', () => openAdminSection(button.dataset.target));
@@ -100,6 +107,68 @@ document.addEventListener('DOMContentLoaded', async () => {
     }).format(new Date());
   }
 });
+
+function setupProductMediaPreviews() {
+  const primaryInput = document.getElementById('image');
+  const galleryInput = document.getElementById('additional-images');
+
+  primaryInput?.addEventListener('change', () => {
+    const file = primaryInput.files?.[0];
+    if (!file) {
+      resetProductMediaPreviews();
+      return;
+    }
+    renderFilePreview(file, document.getElementById('primary-image-preview'), true);
+  });
+
+  galleryInput?.addEventListener('change', () => {
+    const preview = document.getElementById('additional-images-preview');
+    if (!preview) return;
+    preview.innerHTML = '';
+    Array.from(galleryInput.files || []).forEach((file) => renderFilePreview(file, preview, false));
+  });
+}
+
+function renderFilePreview(file, container, replace) {
+  if (!container || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.addEventListener('load', () => {
+    const figure = document.createElement('figure');
+    figure.className = 'editor-image-preview';
+    const image = document.createElement('img');
+    const caption = document.createElement('figcaption');
+    image.src = reader.result;
+    image.alt = '';
+    caption.textContent = file.name;
+    figure.append(image, caption);
+    if (replace) container.innerHTML = '';
+    container.appendChild(figure);
+  });
+  reader.readAsDataURL(file);
+}
+
+function resetProductMediaPreviews() {
+  const primaryPreview = document.getElementById('primary-image-preview');
+  const galleryPreview = document.getElementById('additional-images-preview');
+  if (primaryPreview) {
+    primaryPreview.innerHTML = '<span><i class="fa-solid fa-wand-magic-sparkles"></i> A 4:5 portrait image works best</span>';
+  }
+  if (galleryPreview) galleryPreview.innerHTML = '';
+}
+
+function showExistingProductImage(imageName) {
+  const primaryPreview = document.getElementById('primary-image-preview');
+  if (!primaryPreview || !imageName) return;
+  const figure = document.createElement('figure');
+  const image = document.createElement('img');
+  const caption = document.createElement('figcaption');
+  figure.className = 'editor-image-preview';
+  image.src = `/images/${encodeURIComponent(imageName)}`;
+  image.alt = 'Current product image';
+  caption.textContent = 'Current product image';
+  figure.append(image, caption);
+  primaryPreview.replaceChildren(figure);
+}
 
 async function handleLogin(e) {
   e.preventDefault();
@@ -288,6 +357,8 @@ async function editProduct(id) {
     document.getElementById('skin_type').value = product.skin_type;
     document.getElementById('featured').checked = product.featured == 1;
     document.getElementById('new_arrival').checked = product.new_arrival == 1;
+    resetProductMediaPreviews();
+    showExistingProductImage(product.image);
 
     document.getElementById('product-form').dataset.productId = id;
     document.getElementById('product-form-title').textContent = t('edit_product');
