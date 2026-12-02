@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-translate="welcome">KhionesBeauty</title>
-    <meta property="og:title" content="Contact - khiones beauty">
-    <meta property="og:description" content="Get in touch with us for any questions or complaints">
+    <meta property="og:title" content="Επικοινωνία - khiones beauty">
+    <meta property="og:description" content="Επικοινωνήστε με την khiones beauty για καθοδήγηση προϊόντων και υποστήριξη παραγγελιών.">
     <meta property="og:image" content="/images/og-image.jpg">
-    <meta name="description" content="Contact khiones beauty for questions and complaints">
+    <meta name="description" content="Επικοινωνήστε με την khiones beauty για καθοδήγηση προϊόντων και υποστήριξη παραγγελιών.">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
-    <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>   <script>    localStorage.setItem('language', 'el');\n    </script>
+    <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
+    <script>
+      localStorage.setItem('language', 'el');
+    </script>
 </head>
 <body>
     <nav class="navbar">
@@ -40,92 +43,59 @@
         </div>
     </nav>
 
-    <main>
-        <div class="container contact-page">
-            <h1 data-translate="contact">Contact</h1>
-            
-            <div class="contact-content">
-                <section class="contact-info">
-                    <div class="contact-card">
-                        <i class="fa-solid fa-map-marker-alt"></i>
-                        <h3 data-translate="our_location">Our Location</h3>
-                        <p>123 Beauty Street</p>
-                        <p>Athens, Greece 10561</p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <i class="fa-solid fa-phone"></i>
-                        <h3 data-translate="phone">Phone</h3>
-                        <p>+30 210 123 4567</p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <i class="fa-solid fa-envelope"></i>
-                        <h3 data-translate="email">Email</h3>
-                        <p>info@khionesbeauty.com</p>
-                    </div>
-                </section>
+    <main class="contact-page">
+        <header class="page-masthead page-masthead-contact">
+            <span class="eyebrow">Προσωπική φροντίδα, πέρα από το προϊόν</span>
+            <h1>Ας μιλήσουμε<br>για την επιδερμίδα σας.</h1>
+            <p>Ερωτήσεις για μια σύνθεση, την παραγγελία ή τη σωστή ρουτίνα; Η ομάδα μας στην Αθήνα είναι εδώ με ουσιαστική, ανθρώπινη καθοδήγηση.</p>
+            <a href="#contact-details" class="contact-hero-link">Επιλέξτε τρόπο επικοινωνίας <i class="fa-solid fa-arrow-down"></i></a>
+        </header>
 
-                <section class="contact-map">
-                    <h2 data-translate="find_us">Find Us</h2>
-                    <div class="map-container">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615674389!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee8ef7d0d9!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1630000000000!5m2!1sen!2sfr"
-                            width="100%" 
-                            height="400" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy">
-                        </iframe>
-                    </div>
-                </section>
+        <div class="container contact-content">
+            <section class="contact-intro" id="contact-details">
+                <div class="contact-intro-copy">
+                    <span class="eyebrow">Είμαστε εδώ για εσάς</span>
+                    <h2>Φροντίδα που είναι<br>πραγματικά προσωπική.</h2>
+                    <p>Είτε χρειάζεστε καθοδήγηση για ένα προϊόν είτε βοήθεια με μια παραγγελία, θα φροντίσουμε η ερώτησή σας να φτάσει στον κατάλληλο άνθρωπο.</p>
+                </div>
+                <div class="contact-info">
+                    <a class="contact-card" href="mailto:info@khionesbeauty.com"><span class="contact-card-number">01</span><i class="fa-regular fa-envelope"></i><h3>Στείλτε email</h3><p>info@khionesbeauty.com</p><small>Απάντηση εντός 1 εργάσιμης ημέρας</small></a>
+                    <a class="contact-card" href="tel:+302101234567"><span class="contact-card-number">02</span><i class="fa-solid fa-phone"></i><h3>Καλέστε μας</h3><p>+30 210 123 4567</p><small>Δευ–Παρ, 09:00–17:00</small></a>
+                    <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Athens+Greece" target="_blank" rel="noopener"><span class="contact-card-number">03</span><i class="fa-solid fa-location-dot"></i><h3>Βρείτε μας</h3><p>Αθήνα, Ελλάδα</p><small>Άνοιγμα στους Χάρτες Google</small></a>
+                </div>
+            </section>
 
-                <section class="complaint-form" id="complaint-form">
-                    <h2 data-translate="complaint_form">Complaint Form</h2>
-                    <p data-translate="complaint_description">Please fill out the form below for any complaints or concerns.</p>
-                    <form id="complaint-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label data-translate="name">Name</label>
-                                <input type="text" id="complaint-name" required>
-                            </div>
-                            <div class="form-group">
-                                <label data-translate="email">Email</label>
-                                <input type="email" id="complaint-email" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="phone">Phone</label>
-                            <input type="tel" id="complaint-phone">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="order_number">Order Number (Optional)</label>
-                            <input type="text" id="complaint-order">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="subject">Subject</label>
-                            <select id="complaint-subject" required>
-                                <option value="" data-translate="select_subject">Select Subject</option>
-                                <option value="product" data-translate="product_issue">Product Issue</option>
-                                <option value="delivery" data-translate="delivery_issue">Delivery Issue</option>
-                                <option value="refund" data-translate="refund_request">Refund Request</option>
-                                <option value="other" data-translate="other">Other</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="message">Message</label>
-                            <textarea id="complaint-message" rows="5" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" data-translate="submit_complaint">Submit Complaint</button>
-                    </form>
-                    <div id="complaint-message-display"></div>
-                </section>
-            </div>
+            <section class="contact-map">
+                <div class="contact-map-copy">
+                    <span class="eyebrow">Η βάση μας</span><h2>Επιλεγμένα στην Αθήνα.</h2>
+                    <p>Από την Αθήνα, επιλέγουμε κορεάτικη περιποίηση για σύγχρονες τελετουργίες σε όλη την Ελλάδα και την Ευρώπη.</p>
+                    <div class="contact-hours"><span>Εξυπηρέτηση πελατών</span><strong>Δευτέρα—Παρασκευή<br>09:00—17:00</strong></div>
+                </div>
+                <div class="map-container"><iframe src="https://www.google.com/maps?q=Athens%2C%20Greece&amp;output=embed" title="Τοποθεσία Khiones Beauty στην Αθήνα" width="100%" height="520" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            </section>
+
+            <section class="complaint-form" id="complaint-form">
+                <div class="complaint-form-intro">
+                    <span class="eyebrow">Υποστήριξη παραγγελίας</span><h2>Πείτε μας τι συνέβη.</h2>
+                    <p>Αν κάτι δεν ανταποκρίθηκε στις προσδοκίες σας, μοιραστείτε τις λεπτομέρειες παρακάτω. Η ομάδα εξυπηρέτησης θα εξετάσει το αίτημά σας το συντομότερο δυνατό.</p>
+                    <div class="complaint-promise"><i class="fa-regular fa-clock"></i><span><strong>Άμεση εξέταση</strong>Συνήθως απαντάμε εντός μίας εργάσιμης ημέρας.</span></div>
+                    <div class="complaint-promise"><i class="fa-solid fa-shield-halved"></i><span><strong>Ιδιωτικότητα &amp; ασφάλεια</strong>Τα στοιχεία σας χρησιμοποιούνται μόνο για την επίλυση του αιτήματος.</span></div>
+                </div>
+                <form id="complaint-submit-form" class="complaint-fields">
+                    <div class="form-row">
+                        <div class="form-group"><label for="complaint-name">Ονοματεπώνυμο</label><input type="text" id="complaint-name" autocomplete="name" placeholder="Το όνομά σας" required></div>
+                        <div class="form-group"><label for="complaint-email">Διεύθυνση email</label><input type="email" id="complaint-email" autocomplete="email" placeholder="you@example.com" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="complaint-phone">Τηλέφωνο <span>Προαιρετικό</span></label><input type="tel" id="complaint-phone" autocomplete="tel" placeholder="+30"></div>
+                        <div class="form-group"><label for="complaint-order">Αριθμός παραγγελίας <span>Προαιρετικό</span></label><input type="text" id="complaint-order" placeholder="π.χ. 10428"></div>
+                    </div>
+                    <div class="form-group"><label for="complaint-subject">Πώς μπορούμε να βοηθήσουμε;</label><select id="complaint-subject" required><option value="">Επιλέξτε θέμα</option><option value="product">Θέμα προϊόντος</option><option value="delivery">Θέμα παράδοσης</option><option value="refund">Επιστροφή ή αποζημίωση</option><option value="other">Κάτι άλλο</option></select></div>
+                    <div class="form-group"><label for="complaint-message">Πείτε μας περισσότερα</label><textarea id="complaint-message" rows="6" placeholder="Προσθέστε λεπτομέρειες που θα μας βοηθήσουν να κατανοήσουμε το αίτημά σας." required></textarea></div>
+                    <button type="submit" class="btn btn-primary"><span>Αποστολή αιτήματος</span><i class="fa-solid fa-arrow-right"></i></button>
+                    <div id="complaint-message-display" aria-live="polite"></div>
+                </form>
+            </section>
         </div>
     </main>
 
@@ -151,9 +121,9 @@
                 <div class="footer-sections">
                     <div class="footer-section">
                         <h4><a href="/el/about" data-translate="about">Σχετικά</a></h4>
-                        <a href="/about#shipping" data-translate="shipping_info" style="color: grey;" class="footer-link">Delivery Information</a>
-                        <a href="/about#privacy" data-translate="privacy" style="color: grey;" class="footer-link">Privacy Policy</a>
-                        <a href="/about#terms" data-translate="terms" style="color: grey;" class="footer-link">Terms & Conditions</a>
+                        <a href="/el/about#shipping" data-translate="shipping_info" style="color: grey;" class="footer-link">Πληροφορίες Αποστολής</a>
+                        <a href="/el/about#privacy" data-translate="privacy" style="color: grey;" class="footer-link">Πολιτική Απορρήτου</a>
+                        <a href="/el/about#terms" data-translate="terms" style="color: grey;" class="footer-link">Όροι &amp; Προϋποθέσεις</a>
                     </div>
                     <div class="footer-section">
                         <h4 data-translate="my_account">Ο Λογαριασμός μου</h4>
@@ -233,8 +203,12 @@
     <script src="/js/cart.js"></script>
     <script>
         // Complaint form handling
-        document.getElementById('complaint-form').addEventListener('submit', async (e) => {
+        document.getElementById('complaint-submit-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const form = e.currentTarget;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const messageDisplay = document.getElementById('complaint-message-display');
+            submitButton.disabled = true;
             
             const complaintData = {
                 name: document.getElementById('complaint-name').value,
@@ -256,19 +230,18 @@
                 });
 
                 if (response.ok) {
-                    document.getElementById('complaint-message-display').innerHTML = 
-                        '<p style="color: green; margin-top: 10px;">Your complaint has been submitted successfully!</p>';
-                    document.getElementById('complaint-form').reset();
+                    messageDisplay.innerHTML = '<p class="form-status success">Το αίτημά σας στάλθηκε επιτυχώς. Θα επικοινωνήσουμε μαζί σας σύντομα.</p>';
+                    form.reset();
                 } else {
                     throw new Error('Failed to submit complaint');
                 }
             } catch (error) {
-                document.getElementById('complaint-message-display').innerHTML = 
-                    '<p style="color: red; margin-top: 10px;">Error submitting complaint. Please try again.</p>';
+                messageDisplay.innerHTML = '<p class="form-status error">Δεν ήταν δυνατή η αποστολή. Παρακαλώ δοκιμάστε ξανά.</p>';
+            } finally {
+                submitButton.disabled = false;
             }
         });
     </script>
 </body>
 </html>
-
 

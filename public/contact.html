@@ -43,92 +43,72 @@
         </div>
     </nav>
 
-    <main>
-        <div class="container contact-page">
-            <h1 data-translate="contact">Contact</h1>
-            
-            <div class="contact-content">
-                <section class="contact-info">
-                    <div class="contact-card">
-                        <i class="fa-solid fa-map-marker-alt"></i>
-                        <h3 data-translate="our_location">Our Location</h3>
-                        <p>123 Beauty Street</p>
-                        <p>Athens, Greece 10561</p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <i class="fa-solid fa-phone"></i>
-                        <h3 data-translate="phone">Phone</h3>
-                        <p>+30 210 123 4567</p>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <i class="fa-solid fa-envelope"></i>
-                        <h3 data-translate="email">Email</h3>
-                        <p>info@khionesbeauty.com</p>
-                    </div>
-                </section>
+    <main class="contact-page">
+        <header class="page-masthead page-masthead-contact">
+            <span class="eyebrow">Personal care, beyond the shelf</span>
+            <h1>Let’s talk<br>about your skin.</h1>
+            <p>Questions about a formula, your order or the right ritual? Our Athens team is here with thoughtful, human guidance.</p>
+            <a href="#contact-details" class="contact-hero-link">Choose how to reach us <i class="fa-solid fa-arrow-down"></i></a>
+        </header>
 
-                <section class="contact-map">
-                    <h2 data-translate="find_us">Find Us</h2>
-                    <div class="map-container">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615674389!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee8ef7d0d9!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1630000000000!5m2!1sen!2sfr"
-                            width="100%" 
-                            height="400" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy">
-                        </iframe>
-                    </div>
-                </section>
+        <div class="container contact-content">
+            <section class="contact-intro" id="contact-details">
+                <div class="contact-intro-copy">
+                    <span class="eyebrow">We’re here to help</span>
+                    <h2>Care that feels<br>personal.</h2>
+                    <p>Whether you need product guidance or support with an existing order, we’ll make sure your question reaches the right person.</p>
+                </div>
+                <div class="contact-info">
+                    <a class="contact-card" href="mailto:info@khionesbeauty.com">
+                        <span class="contact-card-number">01</span><i class="fa-regular fa-envelope"></i>
+                        <h3>Email us</h3><p>info@khionesbeauty.com</p><small>Replies within 1 business day</small>
+                    </a>
+                    <a class="contact-card" href="tel:+302101234567">
+                        <span class="contact-card-number">02</span><i class="fa-solid fa-phone"></i>
+                        <h3>Call us</h3><p>+30 210 123 4567</p><small>Mon–Fri, 09:00–17:00</small>
+                    </a>
+                    <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Athens+Greece" target="_blank" rel="noopener">
+                        <span class="contact-card-number">03</span><i class="fa-solid fa-location-dot"></i>
+                        <h3>Find us</h3><p>Athens, Greece</p><small>Open in Google Maps</small>
+                    </a>
+                </div>
+            </section>
 
-                <section class="complaint-form" id="complaint-form">
-                    <h2 data-translate="complaint_form">Complaint Form</h2>
-                    <p data-translate="complaint_description">Please fill out the form below for any complaints or concerns.</p>
-                    <form id="complaint-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label data-translate="name">Name</label>
-                                <input type="text" id="complaint-name" required>
-                            </div>
-                            <div class="form-group">
-                                <label data-translate="email">Email</label>
-                                <input type="email" id="complaint-email" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="phone">Phone</label>
-                            <input type="tel" id="complaint-phone">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="order_number">Order Number (Optional)</label>
-                            <input type="text" id="complaint-order">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="subject">Subject</label>
-                            <select id="complaint-subject" required>
-                                <option value="" data-translate="select_subject">Select Subject</option>
-                                <option value="product" data-translate="product_issue">Product Issue</option>
-                                <option value="delivery" data-translate="delivery_issue">Delivery Issue</option>
-                                <option value="refund" data-translate="refund_request">Refund Request</option>
-                                <option value="other" data-translate="other">Other</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label data-translate="message">Message</label>
-                            <textarea id="complaint-message" rows="5" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" data-translate="submit_complaint">Submit Complaint</button>
-                    </form>
-                    <div id="complaint-message-display"></div>
-                </section>
-            </div>
+            <section class="contact-map">
+                <div class="contact-map-copy">
+                    <span class="eyebrow">Our home</span>
+                    <h2>Curated in Athens.</h2>
+                    <p>From our base in Athens, we select Korean skincare for modern rituals across Greece and Europe.</p>
+                    <div class="contact-hours"><span>Customer care</span><strong>Monday—Friday<br>09:00—17:00</strong></div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps?q=Athens%2C%20Greece&amp;output=embed" title="Khiones Beauty location in Athens" width="100%" height="520" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+
+            <section class="complaint-form" id="complaint-form">
+                <div class="complaint-form-intro">
+                    <span class="eyebrow">Order support</span>
+                    <h2>Tell us what happened.</h2>
+                    <p>If something did not meet your expectations, share the details below. Our customer-care team will review your request and follow up as soon as possible.</p>
+                    <div class="complaint-promise"><i class="fa-regular fa-clock"></i><span><strong>Prompt review</strong>We usually respond within one business day.</span></div>
+                    <div class="complaint-promise"><i class="fa-solid fa-shield-halved"></i><span><strong>Private &amp; secure</strong>Your information is used only to resolve your request.</span></div>
+                </div>
+                <form id="complaint-submit-form" class="complaint-fields">
+                    <div class="form-row">
+                        <div class="form-group"><label for="complaint-name">Full name</label><input type="text" id="complaint-name" autocomplete="name" placeholder="Your name" required></div>
+                        <div class="form-group"><label for="complaint-email">Email address</label><input type="email" id="complaint-email" autocomplete="email" placeholder="you@example.com" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="complaint-phone">Phone <span>Optional</span></label><input type="tel" id="complaint-phone" autocomplete="tel" placeholder="+30"></div>
+                        <div class="form-group"><label for="complaint-order">Order number <span>Optional</span></label><input type="text" id="complaint-order" placeholder="e.g. 10428"></div>
+                    </div>
+                    <div class="form-group"><label for="complaint-subject">How can we help?</label><select id="complaint-subject" required><option value="">Select a subject</option><option value="product">Product issue</option><option value="delivery">Delivery issue</option><option value="refund">Return or refund</option><option value="other">Something else</option></select></div>
+                    <div class="form-group"><label for="complaint-message">Tell us more</label><textarea id="complaint-message" rows="6" placeholder="Include any details that can help us understand your request." required></textarea></div>
+                    <button type="submit" class="btn btn-primary"><span>Send request</span><i class="fa-solid fa-arrow-right"></i></button>
+                    <div id="complaint-message-display" aria-live="polite"></div>
+                </form>
+            </section>
         </div>
     </main>
 
@@ -236,8 +216,12 @@
     <script src="/js/cart.js"></script>
     <script>
         // Complaint form handling
-        document.getElementById('complaint-form').addEventListener('submit', async (e) => {
+        document.getElementById('complaint-submit-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const form = e.currentTarget;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const messageDisplay = document.getElementById('complaint-message-display');
+            submitButton.disabled = true;
             
             const complaintData = {
                 name: document.getElementById('complaint-name').value,
@@ -259,15 +243,15 @@
                 });
 
                 if (response.ok) {
-                    document.getElementById('complaint-message-display').innerHTML = 
-                        '<p style="color: green; margin-top: 10px;">Your complaint has been submitted successfully!</p>';
-                    document.getElementById('complaint-form').reset();
+                    messageDisplay.innerHTML = '<p class="form-status success">Your request was sent successfully. We’ll be in touch soon.</p>';
+                    form.reset();
                 } else {
                     throw new Error('Failed to submit complaint');
                 }
             } catch (error) {
-                document.getElementById('complaint-message-display').innerHTML = 
-                    '<p style="color: red; margin-top: 10px;">Error submitting complaint. Please try again.</p>';
+                messageDisplay.innerHTML = '<p class="form-status error">We could not send your request. Please try again.</p>';
+            } finally {
+                submitButton.disabled = false;
             }
         });
     </script>
