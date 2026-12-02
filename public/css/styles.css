@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&display=swap');
 
 * {
   margin: 0;
@@ -19,7 +19,7 @@
 }
 
 body {
-  font-family: 'Spartan', sans-serif;
+  font-family: 'Manrope', sans-serif;
   color: var(--text-color);
   background-color: #fff;
   line-height: 1.6;
@@ -235,7 +235,7 @@ body {
 .language-select option {
   background-color: white;
   color: var(--text-color);
-  font-family: 'Spartan', sans-serif;
+  font-family: 'Manrope', sans-serif;
 }
 
 /* Hamburger Menu */
@@ -272,7 +272,7 @@ body {
   border: none;
   padding: 5px 20px 5px 0;
   cursor: pointer;
-  font-family: 'Spartan', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: inherit;
   appearance: none;
   -webkit-appearance: none;
@@ -2523,7 +2523,7 @@ body {
   overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 15px;
   letter-spacing: -0.01em;
 }
@@ -2577,7 +2577,7 @@ h1, h2, h3, h4 { line-height: 1.04; }
 }
 
 .wordmark span {
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 25px;
   letter-spacing: .15em;
 }
@@ -2589,13 +2589,49 @@ h1, h2, h3, h4 { line-height: 1.04; }
   letter-spacing: .5em;
 }
 
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  line-height: 1;
+  text-decoration: none;
+}
+.brand-logo > img {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.brand-logo > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.brand-logo strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.brand-logo small {
+  margin-top: 5px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: .55em;
+}
+.brand-logo-light { color: #fff; }
+.brand-logo-light > img { filter: invert(1); }
+.footer-logo .brand-logo { align-self: flex-start; }
+
 .navbar .logo-img { display: none; }
 .navbar a:has(> .logo-img)::after,
 .navbar .container:has(> .logo-img)::before {
   content: 'KHIONES\A BEAUTY';
   white-space: pre;
   color: var(--ink);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 21px;
   line-height: .8;
   letter-spacing: .16em;
@@ -2671,7 +2707,7 @@ main { min-height: 70vh; padding: 0; }
 .hero-content h1 {
   margin: 22px 0 24px;
   color: var(--ink);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(58px, 6.2vw, 96px);
   font-weight: 400;
   letter-spacing: -.045em;
@@ -2695,7 +2731,7 @@ main { min-height: 70vh; padding: 0; }
   border-top: 1px solid rgba(23, 21, 28, .14);
 }
 .hero-proof div { display: flex; flex-direction: column; }
-.hero-proof strong { font-family: 'Italiana', serif; font-size: 26px; font-weight: 400; }
+.hero-proof strong { font-family: 'Noto Serif Display', serif; font-size: 26px; font-weight: 400; }
 .hero-proof span { margin-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 
 .hero-visual { position: relative; height: 670px; z-index: 2; perspective: 1000px; }
@@ -2737,9 +2773,9 @@ main { min-height: 70vh; padding: 0; }
 .floating-card-top { top: 90px; right: -22px; }
 .floating-card-bottom { bottom: 45px; left: -42px; }
 .floating-card small { display: block; color: var(--muted); font-size: 7px; letter-spacing: .16em; }
-.floating-card strong { display: block; margin-top: 3px; font-family: 'Italiana', serif; font-size: 15px; font-weight: 400; }
+.floating-card strong { display: block; margin-top: 3px; font-family: 'Noto Serif Display', serif; font-size: 15px; font-weight: 400; }
 .pulse { width: 9px; height: 9px; border-radius: 50%; background: #8ea88c; box-shadow: 0 0 0 6px rgba(142,168,140,.14); }
-.floating-number { color: var(--primary-color); font-family: 'Italiana', serif; font-size: 27px; }
+.floating-number { color: var(--primary-color); font-family: 'Noto Serif Display', serif; font-size: 27px; }
 
 .btn {
   min-height: 52px;
@@ -2794,7 +2830,7 @@ main { min-height: 70vh; padding: 0; }
   border: 1px solid rgba(95,82,125,.28);
   border-radius: 50%;
 }
-.promo-card h3 { margin: 2px 0 10px; font-family: 'Italiana', serif; font-size: 19px; font-weight: 400; }
+.promo-card h3 { margin: 2px 0 10px; font-family: 'Noto Serif Display', serif; font-size: 19px; font-weight: 400; }
 .promo-card p { padding: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.65; }
 .promo-card img { display: none; }
 
@@ -2810,7 +2846,7 @@ main { min-height: 70vh; padding: 0; }
 .section-heading h2, .new-arrivals h2, .featured h2 {
   margin: 10px 0 0;
   color: var(--ink);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(42px, 5vw, 68px);
   font-weight: 400;
   text-align: left;
@@ -2855,7 +2891,7 @@ main { min-height: 70vh; padding: 0; }
 .product-card:hover .product-image img { transform: scale(1.045); }
 .product-info { padding: 20px 2px 4px; }
 .product-info .brand, .brand { margin-bottom: 7px; color: var(--primary-color); font-size: 8px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.product-info h3 { min-height: auto; color: var(--ink); font-family: 'Italiana', serif; font-size: 21px; font-weight: 400; line-height: 1.2; }
+.product-info h3 { min-height: auto; color: var(--ink); font-family: 'Noto Serif Display', serif; font-size: 21px; font-weight: 400; line-height: 1.2; }
 .product-info .price-row { margin-top: 14px; justify-content: space-between; gap: 12px; }
 .price { color: var(--ink); font-size: 13px; font-weight: 600; }
 .wishlist-btn { margin: 0 0 0 auto; }
@@ -2868,9 +2904,9 @@ main { min-height: 70vh; padding: 0; }
 
 .editorial-callout { padding: 90px 0; overflow: hidden; background: var(--ink); color: #fff; }
 .editorial-grid { display: grid; grid-template-columns: 80px 1.2fr 1fr 70px; align-items: center; gap: 48px; }
-.editorial-number { color: #ac9bbf; font-family: 'Italiana', serif; font-size: 38px; }
+.editorial-number { color: #ac9bbf; font-family: 'Noto Serif Display', serif; font-size: 38px; }
 .editorial-callout .eyebrow { color: #b8a9ca; }
-.editorial-callout h2 { margin-top: 13px; font-family: 'Italiana', serif; font-size: clamp(38px, 4vw, 58px); font-weight: 400; }
+.editorial-callout h2 { margin-top: 13px; font-family: 'Noto Serif Display', serif; font-size: clamp(38px, 4vw, 58px); font-weight: 400; }
 .editorial-callout p { color: #aaa5af; font-size: 13px; line-height: 1.8; }
 .round-link { width: 64px; height: 64px; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; transition: .3s ease; }
 .round-link:hover { color: var(--ink); background: #fff; transform: rotate(-35deg); }
@@ -2878,7 +2914,7 @@ main { min-height: 70vh; padding: 0; }
 .newsletter { padding: 105px 0; background: var(--lilac); color: var(--ink); }
 .newsletter .container { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 70px; }
 .newsletter .newsletter-text { margin: 0; }
-.newsletter h2 { margin: 12px 0 12px; font-family: 'Italiana', serif; font-size: clamp(38px, 4.5vw, 62px); font-weight: 400; }
+.newsletter h2 { margin: 12px 0 12px; font-family: 'Noto Serif Display', serif; font-size: clamp(38px, 4.5vw, 62px); font-weight: 400; }
 .newsletter-subtitle { max-width: 540px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .newsletter-form { width: 100%; gap: 0; }
 .newsletter-form input {
@@ -2898,7 +2934,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .footer-logo .logo-img { display: none; }
 .footer-logo:has(.logo-img)::before {
   content: 'KHIONES';
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 25px;
   letter-spacing: .15em;
 }
@@ -2916,7 +2952,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .page-header h1, .products-page h1, .cart-page h1, .checkout-page h1,
 .profile-container h1, .contact-page h1 {
   color: var(--ink);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(38px, 5vw, 64px);
   font-weight: 400;
 }
@@ -2936,7 +2972,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .modal { backdrop-filter: blur(8px); }
 .modal-content { padding: 36px; }
-.modal-content h2 { font-family: 'Italiana', serif; font-size: 34px; font-weight: 400; }
+.modal-content h2 { font-family: 'Noto Serif Display', serif; font-size: 34px; font-weight: 400; }
 
 @media (max-width: 1024px) {
   .hero { min-height: 680px; }
@@ -3050,7 +3086,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   max-width: 780px;
   margin: 12px 0 14px;
   color: var(--ink);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(50px, 7vw, 92px);
   font-weight: 400;
   letter-spacing: -.045em;
@@ -3242,7 +3278,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .product-detail-info h1 {
   margin: 0 0 17px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(40px, 4.5vw, 66px);
   font-weight: 400;
   line-height: 1.02;
@@ -3259,7 +3295,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .product-detail-info > .price {
   margin: 18px 0 24px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 30px;
   font-weight: 400;
 }
@@ -3312,13 +3348,13 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   background: transparent;
   border-top: 1px solid var(--line);
 }
-.reviews-section h2 { font-family: 'Italiana', serif; font-size: 44px; font-weight: 400; }
+.reviews-section h2 { font-family: 'Noto Serif Display', serif; font-size: 44px; font-weight: 400; }
 .review-card { padding: 24px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
 .reviewer-name { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .review-comment { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .add-review-form { margin-top: 44px; padding: 34px; background: #fff; border: 1px solid var(--line); border-radius: 0; }
 .new-arrivals-section { margin-top: 0; padding: 90px 0 0; border-top: 1px solid var(--line); }
-.new-arrivals-section h2 { color: var(--ink); font-family: 'Italiana', serif; font-size: 48px; font-weight: 400; }
+.new-arrivals-section h2 { color: var(--ink); font-family: 'Noto Serif Display', serif; font-size: 48px; font-weight: 400; }
 
 /* Cart and checkout */
 .cart-page, .checkout-page { display: block !important; padding: 0 0 110px !important; }
@@ -3387,7 +3423,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .cart-summary h3, .checkout-summary h3 {
   margin-bottom: 28px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 28px;
   font-weight: 400;
 }
@@ -3395,7 +3431,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .coupon-section input { min-width: 0; border-right: 0; border-radius: 0; }
 .coupon-section .btn-sm { min-height: 48px; background: var(--ink); color: #fff; }
 .summary-item { color: var(--muted); font-size: 12px; border-color: rgba(23,21,28,.1); }
-.summary-item.total { padding-top: 8px; color: var(--ink); font-family: 'Italiana', serif; font-size: 22px; }
+.summary-item.total { padding-top: 8px; color: var(--ink); font-family: 'Noto Serif Display', serif; font-size: 22px; }
 .cart-summary [style*="text-align: center"] { display: grid; gap: 10px; }
 .cart-summary [style*="text-align: center"] .btn {
   width: 100% !important;
@@ -3418,7 +3454,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .checkout-form fieldset legend {
   padding: 0 12px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 22px;
   font-weight: 400;
 }
@@ -3464,7 +3500,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   color: var(--muted);
   background: #fff;
   border: 1px solid var(--line);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 24px;
   font-style: normal;
   text-align: center;
@@ -3485,7 +3521,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   padding-bottom: 16px;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 26px;
   font-weight: 400;
 }
@@ -3501,13 +3537,13 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   background: linear-gradient(125deg, var(--ink), #3d324a);
   color: #fff;
 }
-.about-hero h1 { color: #fff; font-family: 'Italiana', serif; font-size: clamp(48px,7vw,90px); font-weight: 400; }
+.about-hero h1 { color: #fff; font-family: 'Noto Serif Display', serif; font-size: clamp(48px,7vw,90px); font-weight: 400; }
 .about-hero p { max-width: 620px; color: #bcb6c2; font-size: 15px; line-height: 1.8; }
 .about-story, .about-values, .about-shipping, .about-privacy, .about-terms { padding: 70px 0; border-bottom: 1px solid var(--line); }
 .about-story h2, .about-values h2, .about-shipping h2, .about-privacy h2, .about-terms h2,
 .contact-page h2 {
   margin-bottom: 30px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(34px,4vw,52px);
   font-weight: 400;
 }
@@ -3515,14 +3551,14 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .values-grid { grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); }
 .value-card { min-height: 260px; padding: 34px; background: #fff; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
 .value-card i { color: var(--primary-color); font-size: 24px; }
-.value-card h3 { margin: 40px 0 12px; font-family: 'Italiana', serif; font-size: 24px; font-weight: 400; }
+.value-card h3 { margin: 40px 0 12px; font-family: 'Noto Serif Display', serif; font-size: 24px; font-weight: 400; }
 .value-card p { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .shipping-item, .privacy-item, .terms-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
 
 .contact-info { grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
 .contact-card { min-height: 240px; padding: 38px; background: #fff; box-shadow: none; }
 .contact-card i { color: var(--primary-color); font-size: 26px; }
-.contact-card h3 { margin: 28px 0 10px; font-family: 'Italiana', serif; font-size: 25px; font-weight: 400; }
+.contact-card h3 { margin: 28px 0 10px; font-family: 'Noto Serif Display', serif; font-size: 25px; font-weight: 400; }
 .contact-map, .complaint-form { margin-top: 40px; padding: 36px; background: #fff; }
 .map-container { border-radius: 0; filter: grayscale(1) contrast(.9); }
 .complaint-form { max-width: 900px; margin: 50px auto 0; }
@@ -3544,7 +3580,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .success-message h1, .cancel-message h1 {
   margin: 10px 0 18px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 48px;
   font-weight: 400;
 }
@@ -3554,13 +3590,13 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 /* Admin receives the same quality system without changing its behavior */
 .admin-login { min-height: calc(100vh - 82px); background: radial-gradient(circle at 30% 20%, #eee7f2, var(--paper) 55%); }
 .login-box { max-width: 460px; padding: 48px; border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); }
-.login-box h2 { font-family: 'Italiana', serif; font-size: 40px; font-weight: 400; }
+.login-box h2 { font-family: 'Noto Serif Display', serif; font-size: 40px; font-weight: 400; }
 .admin-page { grid-template-columns: 240px 1fr; gap: 30px; padding: 50px 0 100px; }
 .admin-sidebar { top: 110px; padding: 18px; background: var(--ink); border-radius: 0; }
 .admin-menu a { padding: 14px; color: #bdb8c1; border-radius: 0; font-size: 11px; letter-spacing: .06em; }
 .admin-menu a:hover { color: #fff; background: rgba(255,255,255,.08); }
 .admin-section { padding: 34px; border: 1px solid var(--line); border-radius: 0; }
-.admin-section h2 { font-family: 'Italiana', serif; font-size: 34px; font-weight: 400; }
+.admin-section h2 { font-family: 'Noto Serif Display', serif; font-size: 34px; font-weight: 400; }
 .admin-section table th { background: var(--paper); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 
 @media (max-width: 1024px) {
@@ -3635,7 +3671,8 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .admin-topbar .container { width: min(100% - 40px, 1500px); max-width: 1500px; }
 .admin-wordmark { align-items: flex-start; }
-.admin-wordmark span { font-size: 21px; }
+.admin-wordmark > img { width: 35px; height: 35px; }
+.admin-wordmark strong { font-size: 15px; }
 .admin-workspace-label {
   margin-left: 24px;
   padding-left: 24px;
@@ -3668,7 +3705,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .admin-login-story { max-width: 700px; }
 .admin-login-story h1 {
   margin: 22px 0 28px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(64px, 7vw, 108px);
   font-weight: 400;
   letter-spacing: -.05em;
@@ -3716,7 +3753,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .admin-shell .login-box h2 {
   margin: 10px 0 12px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 48px;
   font-weight: 400;
   text-align: left;
@@ -3780,7 +3817,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   color: #221f29;
   background: #e9e0f0;
   border-radius: 11px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 13px;
 }
 .admin-sidebar-heading strong { display: block; font-size: 11px; font-weight: 600; }
@@ -3824,7 +3861,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .admin-content-header h1 {
   margin: 7px 0 5px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 46px;
   font-weight: 400;
 }
@@ -3859,7 +3896,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .admin-section-heading h2 {
   margin: 7px 0 0;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 36px;
   font-weight: 400;
 }
@@ -3895,7 +3932,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .metric-card > span { color: #817c84; font-size: 8px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
 .metric-card-featured > span, .metric-card-featured small { color: #bcb1c5; }
-.metric-card strong { margin-top: 7px; font-family: 'Italiana', serif; font-size: 34px; font-weight: 400; }
+.metric-card strong { margin-top: 7px; font-family: 'Noto Serif Display', serif; font-size: 34px; font-weight: 400; }
 .metric-card small { margin-top: auto; color: #9b969e; font-size: 9px; }
 .admin-dashboard-grid { margin-top: 16px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; }
 .admin-insight-panel {
@@ -3905,7 +3942,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   border: 1px solid var(--line);
   border-radius: 13px;
 }
-.admin-insight-panel h3 { margin-top: 7px; font-family: 'Italiana', serif; font-size: 27px; font-weight: 400; }
+.admin-insight-panel h3 { margin-top: 7px; font-family: 'Noto Serif Display', serif; font-size: 27px; font-weight: 400; }
 .quick-action-list { margin-top: 18px; }
 .quick-action-list button {
   width: 100%;
@@ -3951,13 +3988,13 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 
 .admin-shell .modal { z-index: 2000; padding: 30px 0; background: rgba(18,17,22,.58); backdrop-filter: blur(12px); }
 .admin-shell .modal-content { width: min(92%, 820px); max-width: 820px; margin: 2vh auto; padding: 42px; border-radius: 14px; box-shadow: 0 40px 120px rgba(0,0,0,.25); }
-.admin-shell .modal-content h3 { font-family: 'Italiana', serif; font-size: 35px; font-weight: 400; }
+.admin-shell .modal-content h3 { font-family: 'Noto Serif Display', serif; font-size: 35px; font-weight: 400; }
 .admin-shell #coupon-form-modal .modal-content,
 .admin-shell #shipping-form-modal .modal-content { max-width: 570px; }
 .admin-shell .modal-content input,
 .admin-shell .modal-content textarea,
 .admin-shell .modal-content select { background: #faf9f7; }
-.admin-shell .close { top: 20px; right: 24px; font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 300; }
+.admin-shell .close { top: 20px; right: 24px; font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 300; }
 
 @media (max-width: 1100px) {
   .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4072,7 +4109,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .editor-card-heading h4 {
   margin: 0 0 5px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 23px;
   font-weight: 400;
 }
@@ -4086,7 +4123,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   color: var(--primary-color);
   background: #f0eaf4;
   border-radius: 8px;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 11px;
 }
 .product-editor .form-row { gap: 16px; }
@@ -4167,7 +4204,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   border-radius: 14px;
   font-size: 20px;
 }
-.media-dropzone strong { font-family: 'Italiana', serif; font-size: 20px; font-weight: 400; }
+.media-dropzone strong { font-family: 'Noto Serif Display', serif; font-size: 20px; font-weight: 400; }
 .media-dropzone small { margin-top: 6px; color: var(--muted); font-size: 9px; }
 .media-browse {
   margin-top: 16px;
@@ -4339,7 +4376,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 }
 .campaign-editor-header h3 {
   margin: 5px 0 2px !important;
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 31px !important;
   font-weight: 400;
   line-height: 1 !important;
@@ -4399,7 +4436,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .coupon-code-input input {
   width: 100%;
   padding-left: 46px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'Manrope', sans-serif !important;
   font-size: 15px !important;
   font-weight: 600;
   letter-spacing: .12em;
@@ -4448,11 +4485,11 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   left: 16px;
   z-index: 1;
   color: var(--primary-color);
-  font-family: 'Italiana', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 21px;
   transform: translateY(-50%);
 }
-.campaign-value-input input { width: 100%; padding-left: 47px !important; font-family: 'Italiana', serif !important; font-size: 22px !important; }
+.campaign-value-input input { width: 100%; padding-left: 47px !important; font-family: 'Noto Serif Display', serif !important; font-size: 22px !important; }
 
 .campaign-preview {
   padding: 25px;
@@ -4484,7 +4521,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .coupon-ticket::after { display: none; }
 .coupon-ticket-main { min-height: 205px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: flex-end; }
 .coupon-preview-brand { position: absolute; top: 24px; left: 24px; color: #cfc2d8; font-size: 7px; font-weight: 600; letter-spacing: .18em; }
-.coupon-ticket-main strong { font-family: 'Italiana', serif; font-size: 40px; font-weight: 400; line-height: 1; }
+.coupon-ticket-main strong { font-family: 'Noto Serif Display', serif; font-size: 40px; font-weight: 400; line-height: 1; }
 .coupon-ticket-main p { margin-top: 8px; color: #c6bdca; font-size: 9px; }
 .coupon-ticket-code {
   min-height: 70px;
@@ -4656,7 +4693,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .shipping-preview-copy { min-width: 0; }
 .shipping-preview-copy strong { display: block; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .shipping-preview-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 8px; }
-#shipping-preview-price { font-family: 'Italiana', serif; font-size: 16px; font-weight: 400; }
+#shipping-preview-price { font-family: 'Noto Serif Display', serif; font-size: 16px; font-weight: 400; }
 .shipping-preview-panel > p { color: var(--muted); font-size: 8px; line-height: 1.55; }
 .shipping-summary-card {
   padding: 24px;

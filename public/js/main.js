@@ -262,6 +262,43 @@ document.addEventListener('DOMContentLoaded', () => {
     subscribe: 'Join the list'
   };
 
+  const navbarContainer = document.querySelector('.navbar .container');
+  if (navbarContainer && !navbarContainer.querySelector('.brand-logo')) {
+    const legacyBrand = navbarContainer.querySelector(':scope > a:first-child, :scope > .logo');
+    const brand = document.createElement('a');
+    brand.className = 'brand-logo';
+    brand.href = isGreek ? '/el' : '/';
+    brand.setAttribute('aria-label', 'Khiones Beauty home');
+    brand.innerHTML = `
+      <img src="/images/khiones-mark.svg" alt="">
+      <span><strong>KHIONES</strong><small>BEAUTY</small></span>
+    `;
+    if (legacyBrand) legacyBrand.replaceWith(brand);
+    else navbarContainer.prepend(brand);
+  }
+
+  document.querySelectorAll('.footer-logo').forEach((footerBrand) => {
+    if (footerBrand.querySelector('.brand-logo')) return;
+    const description = footerBrand.querySelector('p');
+    footerBrand.querySelectorAll('.logo-img, .wordmark').forEach((element) => element.remove());
+    const brand = document.createElement('a');
+    brand.className = 'brand-logo brand-logo-light';
+    brand.href = isGreek ? '/el' : '/';
+    brand.setAttribute('aria-label', 'Khiones Beauty home');
+    brand.innerHTML = `
+      <img src="/images/khiones-mark.svg" alt="">
+      <span><strong>KHIONES</strong><small>BEAUTY</small></span>
+    `;
+    footerBrand.prepend(brand);
+    if (!description) {
+      const tagline = document.createElement('p');
+      tagline.textContent = isGreek
+        ? 'Προηγμένη κορεάτικη περιποίηση, επιλεγμένη στην Αθήνα.'
+        : 'Advanced Korean skincare, curated in Athens.';
+      footerBrand.appendChild(tagline);
+    }
+  });
+
   if (!document.querySelector('.announcement-bar') && !document.querySelector('.admin-page')) {
     const bar = document.createElement('div');
     bar.className = 'announcement-bar';
