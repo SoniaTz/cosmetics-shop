@@ -138,16 +138,26 @@ function updateAccountUI() {
       }).then(res => res.json())
       .then(user => {
         if (user && user.name) {
-          // Replace the account button with a user dropdown
-          accountBtn.outerHTML = `
-            <li class="user-dropdown">
-              <a href="#" class="user-name-btn"><i class="fa-solid fa-circle-user"></i> ${user.name}</a>
-              <ul class="dropdown-menu">
-                <li><a href="/profile" id="profile-btn">Profile</a></li>
-                <li><a href="#" id="logout-btn">LogOut</a></li>
-                <li><a href="#" id="delete-account-btn" style="color: red;">Delete Account</a></li>
-              </ul>
-            </li>`;
+          const accountItem = accountBtn.closest('li');
+          if (!accountItem) return;
+          const userButton = document.createElement('a');
+          const userLabel = document.createElement('span');
+          const dropdown = document.createElement('ul');
+          userButton.href = '#';
+          userButton.className = 'user-name-btn header-user-button';
+          userButton.innerHTML = typeof headerIcon === 'function'
+            ? headerIcon('user')
+            : '<i class="fa-solid fa-circle-user"></i>';
+          userLabel.textContent = user.name;
+          userButton.appendChild(userLabel);
+          dropdown.className = 'dropdown-menu';
+          dropdown.innerHTML = `
+            <li><a href="/profile" id="profile-btn">Profile</a></li>
+            <li><a href="#" id="logout-btn">Log out</a></li>
+            <li><a href="#" id="delete-account-btn" class="danger-link">Delete account</a></li>
+          `;
+          accountItem.className = 'user-dropdown header-utility-item';
+          accountItem.replaceChildren(userButton, dropdown);
           
           // Add event listeners
           document.getElementById('logout-btn').addEventListener('click', (e) => {

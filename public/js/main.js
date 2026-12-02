@@ -276,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (legacyBrand) legacyBrand.replaceWith(brand);
     else navbarContainer.prepend(brand);
   }
+  upgradeHeaderIcons(isGreek);
 
   document.querySelectorAll('.footer-logo').forEach((footerBrand) => {
     if (footerBrand.querySelector('.brand-logo')) return;
@@ -404,3 +405,84 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal-item').forEach((item) => item.classList.add('is-visible'));
   }
 });
+
+function headerIcon(name) {
+  const icons = {
+    search: '<circle cx="11" cy="11" r="6.75"></circle><path d="m16 16 4.25 4.25"></path>',
+    heart: '<path d="M20.8 5.7a5.45 5.45 0 0 0-7.7 0L12 6.8l-1.1-1.1a5.45 5.45 0 0 0-7.7 7.7L12 22l8.8-8.6a5.45 5.45 0 0 0 0-7.7Z"></path>',
+    bag: '<path d="M5.5 8.5h13l1 12h-15l1-12Z"></path><path d="M9 9V6.5a3 3 0 0 1 6 0V9"></path>',
+    user: '<circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"></path>',
+    globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21M12 3C9.6 5.5 8.5 8.5 8.5 12S9.6 18.5 12 21"></path>',
+    chevron: '<path d="m8 10 4 4 4-4"></path>'
+  };
+  return `<svg class="header-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
+}
+
+function upgradeHeaderIcons(isGreek) {
+  const menu = document.getElementById('nav-menu') || document.querySelector('.navbar .nav-menu');
+  if (!menu) return;
+
+  const wishlistLink = document.getElementById('wishlist-btn');
+  const cartLink = menu.querySelector('.cart-icon-wrapper')?.closest('a');
+  const accountLink = document.getElementById('account-btn');
+  const languageButton = menu.querySelector('.language-btn');
+  const wishlistCount = document.getElementById('wishlist-count')?.textContent || '0';
+  const cartCount = document.getElementById('cart-count')?.textContent || '0';
+
+  if (!menu.querySelector('.header-search-item')) {
+    const searchItem = document.createElement('li');
+    searchItem.className = 'header-utility-item header-search-item';
+    searchItem.innerHTML = `<a href="${isGreek ? '/el/products' : '/products'}" class="header-icon-button" aria-label="${isGreek ? 'Αναζήτηση' : 'Search'}" data-label="${isGreek ? 'Αναζήτηση' : 'Search'}">${headerIcon('search')}</a>`;
+    const target = wishlistLink?.closest('li');
+    if (target) menu.insertBefore(searchItem, target);
+    else menu.appendChild(searchItem);
+  }
+
+  if (wishlistLink) {
+    wishlistLink.className = 'header-icon-button';
+    wishlistLink.setAttribute('aria-label', isGreek ? 'Λίστα επιθυμιών' : 'Wishlist');
+    wishlistLink.setAttribute('data-label', isGreek ? 'Αγαπημένα' : 'Wishlist');
+    wishlistLink.innerHTML = `${headerIcon('heart')}<span class="header-count" id="wishlist-count">${wishlistCount}</span>`;
+    wishlistLink.closest('li')?.classList.add('header-utility-item');
+  }
+
+  if (cartLink) {
+    cartLink.className = 'header-icon-button';
+    cartLink.setAttribute('aria-label', isGreek ? 'Καλάθι αγορών' : 'Shopping bag');
+    cartLink.setAttribute('data-label', isGreek ? 'Καλάθι' : 'Bag');
+    cartLink.innerHTML = `${headerIcon('bag')}<span class="header-count" id="cart-count">${cartCount}</span>`;
+    cartLink.closest('li')?.classList.add('header-utility-item');
+  }
+
+  if (accountLink) {
+    accountLink.className = 'header-icon-button';
+    accountLink.setAttribute('aria-label', isGreek ? 'Λογαριασμός' : 'Account');
+    accountLink.setAttribute('data-label', isGreek ? 'Λογαριασμός' : 'Account');
+    accountLink.innerHTML = headerIcon('user');
+    accountLink.closest('li')?.classList.add('header-utility-item');
+  }
+
+  if (languageButton) {
+    const currentLanguage = languageButton.querySelector('#current-lang')?.textContent || (isGreek ? 'EL' : 'EN');
+    languageButton.className = 'header-language-button';
+    languageButton.setAttribute('aria-label', isGreek ? 'Επιλογή γλώσσας' : 'Choose language');
+    languageButton.innerHTML = `${headerIcon('globe')}<span id="current-lang">${currentLanguage}</span>${headerIcon('chevron')}`;
+    languageButton.closest('li')?.classList.add('header-utility-item');
+  }
+
+  const firstUtility = menu.querySelector('.header-utility-item');
+  firstUtility?.classList.add('header-utility-start');
+
+  const hamburger = document.getElementById('hamburger');
+  if (hamburger) {
+    hamburger.setAttribute('role', 'button');
+    hamburger.setAttribute('tabindex', '0');
+    hamburger.setAttribute('aria-label', isGreek ? 'Άνοιγμα μενού' : 'Open menu');
+    hamburger.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        hamburger.click();
+      }
+    });
+  }
+}
