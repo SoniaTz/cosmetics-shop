@@ -5788,7 +5788,7 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 0;
 }
 .complaint-promise > i {
   width: 32px;
