@@ -1,0 +1,932 @@
+status: exited
+stdout file: /figaro/tool-output/bash/1/stdout (67392 bytes)
+stderr file: /figaro/tool-output/bash/1/stderr (0 bytes)
+exit code: 0
+
+OUTPUT TRUNCATED: the head-and-tail previews below are INCOMPLETE; the middle is omitted. Complete output is saved at the stdout/stderr paths above. If your task depends on omitted content, you MUST use `read` on the relevant file and follow its continuation offsets through the required content before generating or changing code. Do not guess or infer omitted content from the preview. Reading with bash again can truncate again.
+
+--- stdout (head + tail; full output in file above) ---
+===== public/about.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="welcome">KhionesBeauty</title>
+    <meta property="og:title" content="About Us - khiones beauty">
+    <meta property="og:description" content="Learn more about khiones beauty - your premier destination for Korean cosmetics">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <meta name="description" content="Learn more about khiones beauty - your premier destination for Korean cosmetics">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
+    <script>
+      localStorage.setItem('language', 'en');
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/"><img src="/images/logo.png" alt="khiones beauty" class="logo-img"></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/" data-translate="home">Home</a></li>
+                <li><a href="/products" data-translate="products">Shop</a></li>
+                <li><a href="/wishlist" id="wishlist-btn"><span class="wishlist-icon-wrapper"><i class="fa-solid fa-heart"></i><span id="wishlist-count">0</span></span></a></li>
+                <li><a href="/cart" data-translate="cart"><span class="cart-icon-wrapper"><i class="fas fa-shopping-bag"></i><span id="cart-count">0</span></span></a></li>
+                <li><a href="#" id="account-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i></a></li>
+                <li>
+                    <div class="language-selector">
+                        <a href="#" class="language-btn"><i class="fa-solid fa-globe"></i> <span id="current-lang">EN</span></a>
+                        <ul class="language-dropdown">
+                            <li><a href="#" onclick="switchLanguage('en')">EN</a></li>
+                            <li><a href="#" onclick="switchLanguage('el')">EL</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container about-page">
+            <h1>About Us</h1>
+            
+            <div class="about-content">
+                <section class="about-hero">
+                    <h2><i class="fa-solid fa-spa"></i> Welcome to khiones beauty</h2>
+                    <p>Your premier destination for authentic Korean cosmetics and skincare products. We are passionate about bringing the best of Korean beauty to Greece and Europe.</p>
+                </section>
+
+                <section class="about-story">
+                    <h3><i class="fa-solid fa-book"></i> Our Story</h3>
+                    <p>khiones beauty was founded with a mission to provide access to high-quality Korean skincare and cosmetics. We carefully curate our selection to bring you the latest trends and timeless classics from Korea's most trusted brands.</p>
+                    <p>Our team is dedicated to helping you achieve your skincare goals with products that combine advanced technology with natural ingredients.</p>
+                </section>
+
+                <section class="about-values">
+                    <h3><i class="fa-solid fa-heart"></i> Our Values</h3>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fa-solid fa-leaf"></i>
+                            <h4>Authenticity</h4>
+                            <p>We only sell genuine products directly from authorized distributors.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fa-solid fa-heart"></i>
+                            <h4>Customer Care</h4>
+                            <p>Your satisfaction is our top priority. We're here to help!</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fa-solid fa-truck"></i>
+                            <h4>Fast Shipping</h4>
+                            <p>Quick and reliable delivery to your doorstep.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fa-solid fa-star"></i>
+                            <h4>Quality</h4>
+                            <p>We handpick only the best products for your skincare routine.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-shipping" id="shipping">
+                    <h3><i class="fa-solid fa-truck"></i> Shipping Information <button class="shipping-toggle" onclick="toggleShipping()"><i class="fa-solid fa-angle-down"></i></button></h3>
+                    <div class="shipping-info" id="shipping-info" style="display: none;">
+                        <div class="shipping-item">
+                            <h4>Standard Shipping</h4>
+                            <p>Delivery within 3-5 business days. Free for orders over €50.</p>
+                        </div>
+                        <div class="shipping-item">
+                            <h4>Express Shipping</h4>
+                            <p>Delivery within 1-2 business days. Additional fee applies.</p>
+                        </div>
+                        <div class="shipping-item">
+                            <h4>International Shipping</h4>
+                            <p>Available to select European countries. Delivery within 7-14 business days.</p>
+                        </div>
+                        <div class="shipping-item">
+                            <h4>Free Shipping</h4>
+                            <p>Enjoy free standard shipping on all orders over €50 within Greece.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-privacy" id="privacy">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Privacy Policy <button class="shipping-toggle" onclick="togglePrivacy()"><i class="fa-solid fa-angle-down"></i></button></h3>
+                    <div class="privacy-info" id="privacy-info" style="display: none;">
+                        <div class="privacy-item">
+                            <h4>Information We Collect</h4>
+                            <p>We collect personal information such as name, email address, phone number, and shipping address when you place an order.</p>
+                        </div>
+                        <div class="privacy-item">
+                            <h4>How We Use Your Information</h4>
+                            <p>Your information is used to process orders, communicate with you about your purchases, and improve our services.</p>
+                        </div>
+                        <div class="privacy-item">
+                            <h4>Data Protection</h4>
+                            <p>We implement security measures to protect your personal information against unauthorized access.</p>
+                        </div>
+                        <div class="privacy-item">
+                            <h4>Your Rights</h4>
+                            <p>You have the right to access, correct, or delete your personal information. Contact us for any privacy-related requests.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-terms" id="terms">
+                    <h3><i class="fa-solid fa-file-contract"></i> Terms & Conditions <button class="shipping-toggle" onclick="toggleTerms()"><i class="fa-solid fa-angle-down"></i></button></h3>
+                    <div class="terms-info" id="terms-info" style="display: none;">
+                        <div class="terms-item">
+                            <h4>Acceptance of Terms</h4>
+                            <p>By accessing and using our website, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                        </div>
+                        <div class="terms-item">
+                            <h4>Product Information</h4>
+                            <p>We strive to provide accurate product descriptions and pricing. However, we reserve the right to correct any errors.</p>
+                        </div>
+                        <div class="terms-item">
+                            <h4>Order Policy</h4>
+                            <p>All orders are subject to availability. We reserve the right to refuse or cancel any order.</p>
+                        </div>
+                        <div class="terms-item">
+                            <h4>Returns & Refunds</h4>
+                            <p>Please refer to our return policy for information on returns and refunds.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-text">
+                <h2 data-translate="subscribe_newsletter">Subscribe to Newsletter</h2>
+                <p class="newsletter-subtitle">Get E-mail updates about our latest shop and <span class="highlight">special offers</span>.</p>
+            </div>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email" data-translate="newsletter_placeholder" required>
+                <button type="submit" class="btn btn-primary" data-translate="subscribe">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="/images/logo.png" alt="khiones beauty" class="logo-img">
+                </div>
+                <div class="footer-sections">
+                    <div class="footer-section">
+                        <h4><a href="/about">About</a></h4>
+                        <a href="/about#shipping" data-translate="shipping_info" style="color: grey;" class="footer-link">Delivery Information</a>
+                        <a href="/about#privacy" data-translate="privacy" style="color: grey;" class="footer-link">Privacy Policy</a>
+                        <a href="/about#terms" data-translate="terms" style="color: grey;" class="footer-link">Terms & Conditions</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>My Account</h4>
+                        <a href="/admin-login.html" style="color: grey;" class="footer-link">Log In</a>
+                        <a href="/admin-login.html" style="color: grey;" class="footer-link">Sign In</a>
+                        <a href="/cart.html" style="color: grey;" class="footer-link">View Cart</a>
+                        <a href="#" style="color: grey;" class="footer-link">My Wishlist</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4><a href="/contact" data-translate="contact_us" style="color: inherit;"><strong>Contact Us</strong></a></h4>
+                        <p style="margin-top: 0; color: grey;" class="footer-link"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@khionesbeauty.com" target="_blank" style="color: grey;"><i class="fa-regular fa-envelope"></i><span> </span>info@khionesbeauty.com</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="tel:+302101234567" style="color: grey;"><i class="fa-solid fa-phone"></i> +30 210 123 4567</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="https://www.google.com/maps/search/?api=1&query=Athens+Greece" target="_blank" style="color: grey;"><i class="fa-solid fa-location-dot"></i> Athens, Greece</a></p>
+                        <p><a href="/contact#complaint-form" style="color: grey;" class="footer-link"><i class="fa-regular fa-file-lines"></i> Complaint Form</a></p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="follow_us">Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 khiones beauty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/hamburger.js"></script>
+    <script src="/js/admin-login.js"></script>
+    <script>
+        // Update cart count
+        async function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        updateCartCount();
+
+        function toggleShipping() {
+            const shippingInfo = document.getElementById('shipping-info');
+            const toggleBtn = document.querySelector('.shipping-toggle i');
+            if (shippingInfo.style.display === 'none') {
+                shippingInfo.style.display = 'grid';
+                toggleBtn.className = 'fa-solid fa-angle-up';
+            } else {
+                shippingInfo.style.display = 'none';
+                toggleBtn.className = 'fa-solid fa-angle-down';
+            }
+        }
+
+        function togglePrivacy() {
+            const privacyInfo = document.getElementById('privacy-info');
+            const toggleBtn = document.querySelector('.about-privacy .shipping-toggle i');
+            if (privacyInfo.style.display === 'none') {
+                privacyInfo.style.display = 'grid';
+                toggleBtn.className = 'fa-solid fa-angle-up';
+            } else {
+                privacyInfo.style.display = 'none';
+                toggleBtn.className = 'fa-solid fa-angle-down';
+            }
+        }
+
+        function toggleTerms() {
+            const termsInfo = document.getElementById('terms-info');
+            const toggleBtn = document.querySelector('.about-terms .shipping-toggle i');
+            if (termsInfo.style.display === 'none') {
+                termsInfo.style.display = 'grid';
+                toggleBtn.className = 'fa-solid fa-angle-up';
+            } else {
+                termsInfo.style.display = 'none';
+                toggleBtn.className = 'fa-solid fa-angle-down';
+            }
+        }
+    </script>
+</body>
+</html>
+===== public/contact.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="welcome">KhionesBeauty</title>
+    <meta property="og:title" content="Contact - khiones beauty">
+    <meta property="og:description" content="Get in touch with us for any questions or complaints">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <meta name="description" content="Contact khiones beauty for questions and complaints">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
+    <script>
+      localStorage.setItem('language', 'en');
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/"><img src="/images/logo.png" alt="khiones beauty" class="logo-img"></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/" data-translate="home">Home</a></li>
+                <li><a href="/products" data-translate="products">Shop</a></li>
+                <li><a href="/wishlist" data-translate="cart" id="wishlist-btn"><span class="wishlist-icon-wrapper"><i class="fa-solid fa-heart"></i><span id="wishlist-count">0</span></span></a></li>
+                <li><a href="/cart" data-translate="cart"><span class="cart-icon-wrapper"><i class="fas fa-shopping-bag"></i><span id="cart-count">0</span></span></a></li>
+                <li><a href="#" id="account-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i></a></li>
+                <li>
+                    <div class="language-selector">
+                        <a href="#" class="language-btn"><i class="fa-solid fa-globe"></i> <span id="current-lang">EN</span></a>
+                        <ul class="language-dropdown">
+                            <li><a href="#" onclick="switchLanguage('en')">EN</a></li>
+                            <li><a href="#" onclick="switchLanguage('el')">EL</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container contact-page">
+            <h1 data-translate="contact">Contact</h1>
+            
+            <div class="contact-content">
+                <section class="contact-info">
+                    <div class="contact-card">
+                        <i class="fa-solid fa-map-marker-alt"></i>
+                        <h3 data-translate="our_location">Our Location</h3>
+                        <p>123 Beauty Street</p>
+                        <p>Athens, Greece 10561</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <i class="fa-solid fa-phone"></i>
+                        <h3 data-translate="phone">Phone</h3>
+                        <p>+30 210 123 4567</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <i class="fa-solid fa-envelope"></i>
+                        <h3 data-translate="email">Email</h3>
+                        <p>info@khionesbeauty.com</p>
+                    </div>
+                </section>
+
+                <section class="contact-map">
+                    <h2 data-translate="find_us">Find Us</h2>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615674389!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee8ef7d0d9!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1630000000000!5m2!1sen!2sfr"
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </section>
+
+                <section class="complaint-form" id="complaint-form">
+                    <h2 data-translate="complaint_form">Complaint Form</h2>
+                    <p data-translate="complaint_description">Please fill out the form below for any complaints or concerns.</p>
+                    <form id="complaint-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-translate="name">Name</label>
+                                <input type="text" id="complaint-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="email">Email</label>
+                                <input type="email" id="complaint-email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-translate="phone">Phone</label>
+                            <input type="tel" id="complaint-phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-translate="order_number">Order Number (Optional)</label>
+                            <input type="text" id="complaint-order">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-translate="subject">Subject</label>
+                            <select id="complaint-subject" required>
+                                <option value="" data-translate="select_subject">Select Subject</option>
+                                <option value="product" data-translate="product_issue">Product Issue</option>
+                                <option value="delivery" data-translate="delivery_issue">Delivery Issue</option>
+                                <option value="refund" data-translate="refund_request">Refund Request</option>
+                                <option value="other" data-translate="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-translate="message">Message</label>
+                            <textarea id="complaint-message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" data-translate="submit_complaint">Submit Complaint</button>
+                    </form>
+                    <div id="complaint-message-display"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-text">
+                <h2 data-translate="subscribe_newsletter">Subscribe to Newsletter</h2>
+                <p class="newsletter-subtitle">Get E-mail updates about our latest shop and <span class="highlight">special offers</span>.</p>
+            </div>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email" data-translate="newsletter_placeholder" required>
+                <button type="submit" class="btn btn-primary" data-translate="subscribe">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="/images/logo.png" alt="khiones beauty" class="logo-img">
+                </div>
+                <div class="footer-sections">
+                    <div class="footer-section">
+                        <h4><a href="/about">About</a></h4>
+                        <a href="/about#shipping" data-translate="shipping_info" style="color: grey;" class="footer-link">Delivery Information</a>
+                        <a href="/about#privacy" data-translate="privacy" style="color: grey;" class="footer-link">Privacy Policy</a>
+                        <a href="/about#terms" data-translate="terms" style="color: grey;" class="footer-link">Terms & Conditions</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>My Account</h4>
+                        <a href="/admin-login.html" style="color: grey;" class="footer-link">Log In</a>
+                        <a href="/admin-login.html" style="color: grey;" class="footer-link">Sign In</a>
+                        <a href="/cart.html" style="color: grey;" class="footer-link">View Cart</a>
+                        <a href="#" style="color: grey;" class="footer-link">My Wishlist</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4><a href="/contact" data-translate="contact" style="color: inherit;"><strong>Contact</strong></a></h4>
+                        <p style="margin-top: 0; color: grey;" class="footer-link"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@khionesbeauty.com" target="_blank" style="color: grey;"><i class="fa-regular fa-envelope"></i><span> </span>info@khionesbeauty.com</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="tel:+302101234567" style="color: grey;"><i class="fa-solid fa-phone"></i> +30 210 123 4567</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="https://www.google.com/maps/search/?api=1&query=Athens+Greece" target="_blank" style="color: grey;"><i class="fa-solid fa-location-dot"></i> Athens, Greece</a></p>
+                        <p><a href="/contact#complaint-form" style="color: grey;" class="footer-link"><i class="fa-regular fa-file-lines"></i> Complaint Form</a></p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="follow_us">Follow Us</h4>
+                        <div class="social-links">
+       
+
+[truncated: omitted lines 442-751 (16263 bytes, bytes 25565-41827)]
+
+       <a href="/cart.html" style="color: grey;" class="footer-link">View Cart</a>
+                        <a href="#" style="color: grey;" class="footer-link">My Wishlist</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4><a href="/contact" data-translate="contact_us" style="color: inherit;"><strong>Contact Us</strong></a></h4>
+                        <p style="margin-top: 0; color: grey;" class="footer-link"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@khionesbeauty.com" target="_blank" style="color: grey;"><i class="fa-regular fa-envelope"></i><span> </span>info@khionesbeauty.com</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="tel:+302101234567" style="color: grey;"><i class="fa-solid fa-phone"></i> +30 210 123 4567</a></p>
+                        <p style="color: grey;" class="footer-link"><a href="https://www.google.com/maps/search/?api=1&query=Athens+Greece" target="_blank" style="color: grey;"><i class="fa-solid fa-location-dot"></i> Athens, Greece</a></p>
+                        <p><a href="/contact#complaint-form" style="color: grey;" class="footer-link"><i class="fa-regular fa-file-lines"></i> Complaint Form</a></p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="follow_us">Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 khiones beauty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- User Account Modal -->
+    <div id="account-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="close-account-modal">&times;</span>
+            <div id="account-login-form" style="display: block;">
+                <h2 data-translate="login">Login</h2>
+                <form id="user-login-form">
+                    <div class="form-group">
+                        <label data-translate="email">Email</label>
+                        <input type="email" id="user-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="password">Password</label>
+                        <input type="password" id="user-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-translate="login_button">Login</button>
+                    <p style="text-align: center; margin-top: 10px;">Don't have an account? <a href="#" id="show-register" style="color: var(--primary-color);">Register</a></p>
+                </form>
+            </div>
+            <div id="account-register-form" style="display: none;">
+                <h2>Register</h2>
+                <form id="user-register-form">
+                    <div class="form-group">
+                        <label>Nickname</label>
+                        <input type="text" id="user-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Register</button>
+                    <p style="text-align: center; margin-top: 10px;">Already have an account? <a href="#" id="show-login" style="color: var(--primary-color);">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/hamburger.js"></script>
+    <script src="/js/admin-login.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/cart.js"></script>
+</body>
+</html>
+===== public/admin.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="admin">Admin Panel</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <img src="/images/logo.png" alt="khiones beauty" class="logo-img">
+            <ul class="nav-menu">
+                <li><a href="/" data-translate="home">Home</a></li>
+                <li><a id="logout-btn" href="#" data-translate="logout">Logout</a></li>
+                <li>
+                    <select id="language-select" class="language-select">
+                        <option value="en" data-translate="english">English</option>
+                        <option value="el" data-translate="greek">Greek</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div id="login-section" class="container admin-login">
+            <div class="login-box">
+                <h2 data-translate="login">Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label data-translate="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-translate="login_button">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="admin-section" class="container admin-page" style="display: none;">
+            <div class="admin-sidebar">
+                <ul class="admin-menu">
+                    <li><a href="#products" data-translate="manage_products">Manage Products</a></li>
+                    <li><a href="#reviews" data-translate="manage_reviews">Manage Reviews</a></li>
+                    <li><a href="#coupons" data-translate="manage_coupons">Manage Coupons</a></li>
+                    <li><a href="#shipping" data-translate="manage_shipping">Manage Shipping</a></li>
+                    <li><a href="#orders" data-translate="view_orders">View Orders</a></li>
+                    <li><a href="#complaints" data-translate="complaints">Complaints</a></li>
+                    <li><a href="#subscribers" data-translate="subscribers">Subscribers</a></li>
+                </ul>
+            </div>
+
+            <div class="admin-content">
+                <!-- Products Section -->
+                <section id="products" class="admin-section">
+                    <h2 data-translate="manage_products">Manage Products</h2>
+                    <div class="button-group">
+                        <button id="add-product-btn" class="btn btn-primary" data-translate="add_product">Add Product</button>
+                        <button id="generate-products-btn" class="btn btn-secondary" data-translate="generate_products">Generate Sample Products</button>
+                    </div>
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th data-translate="product_name">Product Name</th>
+                                <th data-translate="price">Price</th>
+                                <th data-translate="featured">Featured</th>
+                                <th>New Arrival</th>
+                                <th data-translate="stock">Stock</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Reviews Section (shown by default for testing) -->
+                <section id="reviews" class="admin-section">
+                    <h2 data-translate="manage_reviews">Manage Reviews</h2>
+                    <table id="reviews-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th data-translate="product_name">Product</th>
+                                <th data-translate="user">User</th>
+                                <th data-translate="rating">Rating</th>
+                                <th data-translate="comment">Comment</th>
+                                <th data-translate="date">Date</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Add/Edit Product Form -->
+                <div id="product-form-modal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3 id="product-form-title" data-translate="add_product">Add Product</h3>
+                        <form id="product-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="product_name_en">Product Name (English)</label>
+                                    <input type="text" id="name_en" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="product_name_el">Product Name (Greek)</label>
+                                    <input type="text" id="name_el" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Short Description (English)</label>
+                                    <input type="text" id="short_description_en">
+                                </div>
+                                <div class="form-group">
+                                    <label>Short Description (Greek)</label>
+                                    <input type="text" id="short_description_el">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="product_description_en">Description (English)</label>
+                                    <textarea id="description_en" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="product_description_el">Description (Greek)</label>
+                                    <textarea id="description_el" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="brand">Brand</label>
+                                    <input type="text" id="brand">
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="category">Category</label>
+                                    <select id="category">
+                                        <option value="Skincare">Skincare</option>
+                                        <option value="Makeup">Makeup</option>
+                                        <option value="Haircare">Haircare</option>
+                                        <option value="Fragrance">Fragrance</option>
+                                        <option value="Bath & Body">Bath & Body</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="price">Price</label>
+                                    <input type="number" id="price" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="stock">Stock</label>
+                                    <input type="number" id="stock" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="featured"> 
+                                    Featured Product
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="new_arrival"> 
+                                    New Arrival
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ingredients (English)</label>
+                                <textarea id="ingredients_en" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ingredients (Greek)</label>
+                                <textarea id="ingredients_el" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-translate="skin_type">Skin Type</label>
+                                <select id="skin_type">
+                                    <option value="All" data-translate="all">All</option>
+                                    <option value="Oily" data-translate="skin_type_oily">Oily</option>
+                                    <option value="Dry" data-translate="skin_type_dry">Dry</option>
+                                    <option value="Combination" data-translate="skin_type_combination">Combination</option>
+                                    <option value="Sensitive" data-translate="skin_type_sensitive">Sensitive</option>
+                                    <option value="Normal" data-translate="skin_type_normal">Normal</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Product Image</label>
+                                <input type="file" id="image" accept="image/*">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Additional Images</label>
+                                <input type="file" id="additional-images" accept="image/*" multiple>
+                                <div id="additional-images-preview" class="image-preview-grid"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" data-translate="save">Save</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Coupons Section -->
+                <section id="coupons" class="admin-section" style="display: none;">
+                    <h2 data-translate="manage_coupons">Manage Coupons</h2>
+                    <button id="add-coupon-btn" class="btn btn-primary" data-translate="add_product">Add Coupon</button>
+                    <table id="coupons-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th data-translate="discount_type">Type</th>
+                                <th data-translate="discount_value">Value</th>
+                                <th data-translate="expiration_date">Expiration</th>
+                                <th data-translate="max_uses">Max Uses</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Add Coupon Form -->
+                <div id="coupon-form-modal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3 data-translate="add_product">Add Coupon</h3>
+                        <form id="coupon-form">
+                            <div class="form-group">
+                                <label>Code</label>
+                                <input type="text" id="coupon-code" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="discount_type">Type</label>
+                                    <select id="coupon-type">
+                                        <option value="percentage" data-translate="percentage">Percentage</option>
+                                        <option value="fixed_amount" data-translate="fixed_amount">Fixed Amount</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="discount_value">Value</label>
+                                    <input type="number" id="coupon-value" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="expiration_date">Expiration Date</label>
+                                    <input type="date" id="coupon-expiration">
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="max_uses">Max Uses</label>
+                                    <input type="number" id="coupon-max-uses">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-translate="save">Save</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Shipping Section -->
+                <section id="shipping" class="admin-section" style="display: none;">
+                    <h2 data-translate="manage_shipping">Manage Shipping</h2>
+                    <button id="add-shipping-btn" class="btn btn-primary" data-translate="add_product">Add Shipping Method</button>
+                    <table id="shipping-table">
+                        <thead>
+                            <tr>
+                                <th data-translate="shipping_method_name">Name</th>
+                                <th data-translate="shipping_price">Price</th>
+                                <th data-translate="estimated_days">Estimated Days</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Add Shipping Form -->
+                <div id="shipping-form-modal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3 data-translate="add_product">Add Shipping Method</h3>
+                        <form id="shipping-form">
+                            <div class="form-group">
+                                <label data-translate="shipping_method_name">Name</label>
+                                <input type="text" id="shipping-name" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="shipping_price">Price</label>
+                                    <input type="number" id="shipping-price" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="estimated_days">Estimated Days</label>
+                                    <input type="number" id="shipping-days" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-translate="save">Save</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <section id="orders" class="admin-section" style="display: none;">
+                    <h2 data-translate="view_orders">View Orders</h2>
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th data-translate="order_id">Order ID</th>
+                                <th data-translate="customer_email">Email</th>
+                                <th data-translate="total">Total</th>
+                                <th data-translate="order_status">Status</th>
+                                <th data-translate="order_date">Date</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Subscribers Section -->
+                <section id="subscribers" class="admin-section" style="display: none;">
+                    <h2 data-translate="subscribers">Newsletter Subscribers</h2>
+                    <table id="subscribers-table">
+                        <thead>
+                            <tr>
+                                <th data-translate="email">Email</th>
+                                <th data-translate="order_date">Date Subscribed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Complaints Section -->
+                <section id="complaints" class="admin-section" style="display: none;">
+                    <h2 data-translate="complaints">Complaints</h2>
+                    <table id="complaints-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th data-translate="name">Name</th>
+                                <th data-translate="email">Email</th>
+                                <th data-translate="phone">Phone</th>
+                                <th data-translate="order_number">Order #</th>
+                                <th data-translate="subject">Subject</th>
+                                <th data-translate="message">Message</th>
+                                <th>Status</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 khiones beauty Admin Panel</p>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
+
+--- stderr ---
+
+
+Use `read` on the stdout/stderr paths above for the full output.
