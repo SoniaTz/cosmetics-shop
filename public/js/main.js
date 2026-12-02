@@ -368,9 +368,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const heading = newsletter.querySelector('h2');
     const subtitle = newsletter.querySelector('.newsletter-subtitle');
     const button = newsletter.querySelector('button');
+    const newsletterText = newsletter.querySelector('.newsletter-text');
+    const form = newsletter.querySelector('.newsletter-form');
+    const emailInput = form?.querySelector('input[type="email"]');
     if (heading) heading.textContent = copy.newsletterTitle;
     if (subtitle) subtitle.textContent = copy.newsletterText;
     if (button) button.textContent = copy.subscribe;
+    if (newsletterText && !newsletterText.querySelector('.eyebrow')) {
+      const eyebrow = document.createElement('span');
+      eyebrow.className = 'eyebrow';
+      eyebrow.textContent = isGreek ? 'THE BEAUTY DISPATCH' : 'THE BEAUTY DISPATCH';
+      newsletterText.prepend(eyebrow);
+    }
+    if (emailInput && !emailInput.closest('.newsletter-input-wrap')) {
+      const inputWrap = document.createElement('div');
+      inputWrap.className = 'newsletter-input-wrap';
+      inputWrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v12H3z"></path><path d="m4 8 8 6 8-6"></path></svg>';
+      emailInput.parentNode.insertBefore(inputWrap, emailInput);
+      inputWrap.appendChild(emailInput);
+      emailInput.autocomplete = 'email';
+      emailInput.setAttribute('aria-label', isGreek ? 'Διεύθυνση email' : 'Email address');
+    }
+    if (form && !form.querySelector('.newsletter-privacy')) {
+      const privacy = document.createElement('p');
+      privacy.className = 'newsletter-privacy';
+      privacy.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span>${isGreek ? 'Χωρίς ανεπιθύμητα μηνύματα. Διαγραφή όποτε θέλετε.' : 'No spam. Unsubscribe whenever you like.'}</span>`;
+      form.appendChild(privacy);
+    }
+    const container = newsletter.querySelector('.container');
+    if (container && !container.querySelector('.newsletter-brand-mark')) {
+      const mark = document.createElement('img');
+      mark.className = 'newsletter-brand-mark';
+      mark.src = '/images/khiones-mark.svg';
+      mark.alt = '';
+      mark.loading = 'lazy';
+      container.appendChild(mark);
+    }
   }
 
   if (newsletter && !document.querySelector('.trust-rail')) {
