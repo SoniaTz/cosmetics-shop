@@ -26,18 +26,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.admin-menu a').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      const sectionId = e.target.getAttribute('href').substring(1);
-      console.log('Clicked section:', sectionId);
+      const sectionId = e.currentTarget.getAttribute('href').substring(1);
       document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
       const targetSection = document.getElementById(sectionId);
-      console.log('Target section:', targetSection);
       if (targetSection) {
         targetSection.style.display = 'block';
       }
+      document.querySelectorAll('.admin-menu a').forEach(item => item.classList.toggle('active', item === e.currentTarget));
       
       // Load reviews when switching to reviews section
       if (sectionId === 'reviews') {
-        console.log('Loading reviews...');
         loadReviews();
       }
     });
@@ -83,14 +81,39 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('generate-products-btn')?.addEventListener('click', generateProducts);
+
+  document.querySelectorAll('.quick-action-list button').forEach(button => {
+    button.addEventListener('click', () => openAdminSection(button.dataset.target));
+  });
+
+  document.querySelector('.admin-quick-action')?.addEventListener('click', () => {
+    document.getElementById('add-product-btn')?.click();
+  });
+
+  const currentDate = document.getElementById('admin-current-date');
+  if (currentDate) {
+    currentDate.textContent = new Intl.DateTimeFormat(undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    }).format(new Date());
+  }
 });
 
 async function handleLogin(e) {
   e.preventDefault();
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
+  const status = document.getElementById('admin-login-status');
+  const submitButton = e.currentTarget.querySelector('button[type="submit"]');
 
   try {
+    if (status) status.textContent = '';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.classList.add('is-loading');
+    }
     const response = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -103,10 +126,16 @@ async function handleLogin(e) {
       localStorage.setItem('adminToken', token);
       showAdminPanel();
     } else {
-      alert(t('invalid_credentials'));
+      if (status) status.textContent = typeof t === 'function' ? t('invalid_credentials') : 'Invalid credentials';
     }
   } catch (error) {
     console.error('Login error:', error);
+    if (status) status.textContent = 'Unable to sign in. Please try again.';
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.classList.remove('is-loading');
+    }
   }
 }
 
@@ -124,33 +153,35 @@ function showLoginForm() {
 
 function showAdminPanel() {
   document.getElementById('login-section').style.display = 'none';
-  document.getElementById('admin-section').style.display = 'block';
+  document.getElementById('admin-section').style.display = 'grid';
   document.getElementById('logout-btn').style.display = 'inline';
   loadAllData();
 }
 
 async function loadAllData() {
-  loadProducts();
-  loadReviews();
-  loadCoupons();
-  loadShippingMethods();
-  loadOrders();
-  loadSubscribers();
-  loadComplaints();
+  await Promise.all([
+    loadProducts(),
+    loadReviews(),
+    loadCoupons(),
+    loadShippingMethods(),
+    loadOrders(),
+    loadSubscribers(),
+    loadComplaints()
+  ]);
+}
+
+function openAdminSection(sectionId) {
+  document.querySelector(`.admin-menu a[href="#${sectionId}"]`)?.click();
 }
 
 async function loadReviews() {
-  console.log('loadReviews function called');
   try {
     const response = await fetch('/api/admin/reviews', {
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
-    console.log('Reviews API response status:', response.status);
     const reviews = await response.json();
-    console.log('Reviews data:', reviews);
 
     const tbody = document.querySelector('#reviews-table tbody');
-    console.log('Reviews table body:', tbody);
     if (!tbody) {
       console.error('Reviews table tbody not found!');
       return;
@@ -183,9 +214,6 @@ async function loadReviews() {
 }
 
 async function deleteReview(id) {
-  console.log('deleteReview called with id:', id);
-  console.log('adminToken:', adminToken);
-  
   if (!adminToken) {
     alert('Please log in as admin first');
     return;
@@ -196,13 +224,10 @@ async function deleteReview(id) {
   }
   
   try {
-    console.log('Making DELETE request to /api/reviews/' + id);
     const response = await fetch(`/api/reviews/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
-    console.log('DELETE response status:', response.status);
-    console.log('DELETE response ok:', response.ok);
     
     if (response.ok) {
       alert('Review deleted successfully');
@@ -220,6 +245,8 @@ async function loadProducts() {
   try {
     const response = await fetch('/api/products');
     const products = await response.json();
+    const metric = document.getElementById('metric-products');
+    if (metric) metric.textContent = Array.isArray(products) ? products.length : 0;
 
     const tbody = document.querySelector('#products-table tbody');
     tbody.innerHTML = products.map(product => `
@@ -496,6 +523,15 @@ async function loadOrders() {
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
     const orders = await response.json();
+    const orderMetric = document.getElementById('metric-orders');
+    const revenueMetric = document.getElementById('metric-revenue');
+    if (orderMetric) orderMetric.textContent = Array.isArray(orders) ? orders.length : 0;
+    if (revenueMetric) {
+      const revenue = Array.isArray(orders)
+        ? orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0)
+        : 0;
+      revenueMetric.textContent = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(revenue);
+    }
 
     const tbody = document.querySelector('#orders-table tbody');
     tbody.innerHTML = orders.map(order => `
@@ -542,6 +578,8 @@ async function loadSubscribers() {
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
     const subscribers = await response.json();
+    const metric = document.getElementById('metric-subscribers');
+    if (metric) metric.textContent = Array.isArray(subscribers) ? subscribers.length : 0;
 
     const tbody = document.querySelector('#subscribers-table tbody');
     tbody.innerHTML = subscribers.map(subscriber => `

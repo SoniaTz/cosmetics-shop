@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
     <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
 </head>
-<body>
-    <nav class="navbar">
+<body class="admin-shell">
+    <nav class="navbar admin-topbar">
         <div class="container">
-            <img src="/images/logo.png" alt="khiones beauty" class="logo-img">
-            <ul class="nav-menu">
-                <li><a href="/" data-translate="home">Home</a></li>
-                <li><a id="logout-btn" href="#" data-translate="logout">Logout</a></li>
+            <a href="/" class="wordmark admin-wordmark"><span>KHIONES</span><small>BEAUTY</small></a>
+            <span class="admin-workspace-label">Commerce workspace</span>
+            <ul class="nav-menu admin-top-actions">
+                <li><a href="/"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-translate="home">Storefront</span></a></li>
+                <li><a id="logout-btn" href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span data-translate="logout">Logout</span></a></li>
                 <li>
                     <select id="language-select" class="language-select">
                         <option value="en" data-translate="english">English</option>
@@ -27,42 +28,106 @@
 
     <main>
         <div id="login-section" class="container admin-login">
+            <div class="admin-login-story">
+                <span class="eyebrow">KHIONES OPERATIONS</span>
+                <h1>Your store,<br><em>beautifully managed.</em></h1>
+                <p>Products, orders, customers, promotions, and support—organized in one focused workspace.</p>
+                <div class="admin-security-note"><i class="fa-solid fa-shield-halved"></i><span>Protected administrator access</span></div>
+            </div>
             <div class="login-box">
-                <h2 data-translate="login">Login</h2>
+                <span class="login-kicker">Welcome back</span>
+                <h2 data-translate="login">Sign in</h2>
+                <p class="login-description">Use your administrator credentials to continue.</p>
                 <form id="login-form">
                     <div class="form-group">
                         <label data-translate="username">Username</label>
-                        <input type="text" id="username" required>
+                        <div class="admin-input-wrap"><i class="fa-regular fa-user"></i><input type="text" id="username" autocomplete="username" required></div>
                     </div>
                     <div class="form-group">
                         <label data-translate="password">Password</label>
-                        <input type="password" id="password" required>
+                        <div class="admin-input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="password" autocomplete="current-password" required></div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full" data-translate="login_button">Login</button>
+                    <p id="admin-login-status" class="admin-login-status" role="status"></p>
+                    <button type="submit" class="btn btn-primary btn-full"><span data-translate="login_button">Enter workspace</span> <i class="fa-solid fa-arrow-right"></i></button>
                 </form>
             </div>
         </div>
 
         <div id="admin-section" class="container admin-page" style="display: none;">
             <div class="admin-sidebar">
+                <div class="admin-sidebar-heading">
+                    <span class="admin-avatar">KB</span>
+                    <div><strong>Khiones Beauty</strong><small>Administrator</small></div>
+                </div>
+                <p class="admin-menu-label">Workspace</p>
                 <ul class="admin-menu">
-                    <li><a href="#products" data-translate="manage_products">Manage Products</a></li>
-                    <li><a href="#reviews" data-translate="manage_reviews">Manage Reviews</a></li>
-                    <li><a href="#coupons" data-translate="manage_coupons">Manage Coupons</a></li>
-                    <li><a href="#shipping" data-translate="manage_shipping">Manage Shipping</a></li>
-                    <li><a href="#orders" data-translate="view_orders">View Orders</a></li>
-                    <li><a href="#complaints" data-translate="complaints">Complaints</a></li>
-                    <li><a href="#subscribers" data-translate="subscribers">Subscribers</a></li>
+                    <li><a href="#dashboard" class="active"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></a></li>
+                    <li><a href="#products"><i class="fa-solid fa-box-open"></i><span data-translate="manage_products">Products</span></a></li>
+                    <li><a href="#orders"><i class="fa-solid fa-receipt"></i><span data-translate="view_orders">Orders</span></a></li>
+                    <li><a href="#reviews"><i class="fa-regular fa-star"></i><span data-translate="manage_reviews">Reviews</span></a></li>
+                    <li><a href="#coupons"><i class="fa-solid fa-ticket"></i><span data-translate="manage_coupons">Coupons</span></a></li>
+                    <li><a href="#shipping"><i class="fa-solid fa-truck-fast"></i><span data-translate="manage_shipping">Shipping</span></a></li>
+                    <li><a href="#complaints"><i class="fa-regular fa-message"></i><span data-translate="complaints">Support</span></a></li>
+                    <li><a href="#subscribers"><i class="fa-regular fa-envelope"></i><span data-translate="subscribers">Subscribers</span></a></li>
                 </ul>
+                <div class="admin-system-card"><span class="system-dot"></span><div><strong>Store online</strong><small>All systems operational</small></div></div>
             </div>
 
             <div class="admin-content">
+                <header class="admin-content-header">
+                    <div><span class="eyebrow">COMMERCE CONTROL</span><h1>Good morning.</h1><p id="admin-current-date"></p></div>
+                    <button class="admin-icon-button" type="button" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button>
+                </header>
+
+                <section id="dashboard" class="admin-section admin-dashboard">
+                    <div class="admin-section-heading">
+                        <div><span class="section-kicker">Live overview</span><h2>Store performance</h2></div>
+                        <button class="btn btn-primary admin-quick-action" data-target="add-product"><i class="fa-solid fa-plus"></i> New product</button>
+                    </div>
+                    <div class="admin-metrics">
+                        <article class="metric-card metric-card-featured">
+                            <div class="metric-icon"><i class="fa-solid fa-euro-sign"></i></div>
+                            <span>Gross revenue</span><strong id="metric-revenue">€0.00</strong><small>All completed orders</small>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon"><i class="fa-solid fa-receipt"></i></div>
+                            <span>Total orders</span><strong id="metric-orders">0</strong><small>Lifetime orders</small>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon"><i class="fa-solid fa-box-open"></i></div>
+                            <span>Products</span><strong id="metric-products">0</strong><small>Active catalog items</small>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon"><i class="fa-regular fa-envelope"></i></div>
+                            <span>Community</span><strong id="metric-subscribers">0</strong><small>Newsletter members</small>
+                        </article>
+                    </div>
+                    <div class="admin-dashboard-grid">
+                        <article class="admin-insight-panel">
+                            <div class="panel-heading"><div><span class="section-kicker">Today’s focus</span><h3>Quick actions</h3></div></div>
+                            <div class="quick-action-list">
+                                <button data-target="products"><i class="fa-solid fa-box-open"></i><span><strong>Manage catalog</strong><small>Products, stock, and merchandising</small></span><i class="fa-solid fa-arrow-right"></i></button>
+                                <button data-target="orders"><i class="fa-solid fa-receipt"></i><span><strong>Review orders</strong><small>Track new purchases and fulfillment</small></span><i class="fa-solid fa-arrow-right"></i></button>
+                                <button data-target="complaints"><i class="fa-regular fa-message"></i><span><strong>Customer care</strong><small>Resolve open support requests</small></span><i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </article>
+                        <article class="admin-insight-panel admin-brand-panel">
+                            <span class="section-kicker">Brand pulse</span>
+                            <h3>Build rituals<br>people return to.</h3>
+                            <p>Keep the catalog focused, inventory healthy, and every customer interaction considered.</p>
+                            <a href="/" target="_blank">View live store <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </article>
+                    </div>
+                </section>
+
                 <!-- Products Section -->
-                <section id="products" class="admin-section">
-                    <h2 data-translate="manage_products">Manage Products</h2>
+                <section id="products" class="admin-section" style="display: none;">
+                    <div class="admin-section-heading">
+                        <div><span class="section-kicker">Catalog</span><h2 data-translate="manage_products">Products</h2><p>Create, merchandise, and manage inventory.</p></div>
                     <div class="button-group">
                         <button id="add-product-btn" class="btn btn-primary" data-translate="add_product">Add Product</button>
                         <button id="generate-products-btn" class="btn btn-secondary" data-translate="generate_products">Generate Sample Products</button>
+                    </div>
                     </div>
                     <table id="products-table">
                         <thead>
@@ -83,8 +148,8 @@
                 </section>
 
                 <!-- Reviews Section (shown by default for testing) -->
-                <section id="reviews" class="admin-section">
-                    <h2 data-translate="manage_reviews">Manage Reviews</h2>
+                <section id="reviews" class="admin-section" style="display: none;">
+                    <div class="admin-section-heading"><div><span class="section-kicker">Community</span><h2 data-translate="manage_reviews">Reviews</h2><p>Monitor customer feedback and product sentiment.</p></div></div>
                     <table id="reviews-table">
                         <thead>
                             <tr>
@@ -224,8 +289,7 @@
 
                 <!-- Coupons Section -->
                 <section id="coupons" class="admin-section" style="display: none;">
-                    <h2 data-translate="manage_coupons">Manage Coupons</h2>
-                    <button id="add-coupon-btn" class="btn btn-primary" data-translate="add_product">Add Coupon</button>
+                    <div class="admin-section-heading"><div><span class="section-kicker">Promotions</span><h2 data-translate="manage_coupons">Coupons</h2><p>Create incentives and control campaign usage.</p></div><button id="add-coupon-btn" class="btn btn-primary" data-translate="add_product">Add Coupon</button></div>
                     <table id="coupons-table">
                         <thead>
                             <tr>
@@ -283,8 +347,7 @@
 
                 <!-- Shipping Section -->
                 <section id="shipping" class="admin-section" style="display: none;">
-                    <h2 data-translate="manage_shipping">Manage Shipping</h2>
-                    <button id="add-shipping-btn" class="btn btn-primary" data-translate="add_product">Add Shipping Method</button>
+                    <div class="admin-section-heading"><div><span class="section-kicker">Fulfillment</span><h2 data-translate="manage_shipping">Shipping</h2><p>Configure delivery methods, prices, and timelines.</p></div><button id="add-shipping-btn" class="btn btn-primary" data-translate="add_product">Add Shipping Method</button></div>
                     <table id="shipping-table">
                         <thead>
                             <tr>
@@ -327,11 +390,12 @@
 
                 <!-- Orders Section -->
                 <section id="orders" class="admin-section" style="display: none;">
-                    <h2 data-translate="view_orders">View Orders</h2>
+                    <div class="admin-section-heading"><div><span class="section-kicker">Sales</span><h2 data-translate="view_orders">Orders</h2><p>Review purchases and customer fulfillment details.</p></div></div>
                     <table id="orders-table">
                         <thead>
                             <tr>
                                 <th data-translate="order_id">Order ID</th>
+                                <th>Customer</th>
                                 <th data-translate="customer_email">Email</th>
                                 <th data-translate="total">Total</th>
                                 <th data-translate="order_status">Status</th>
@@ -347,7 +411,7 @@
 
                 <!-- Subscribers Section -->
                 <section id="subscribers" class="admin-section" style="display: none;">
-                    <h2 data-translate="subscribers">Newsletter Subscribers</h2>
+                    <div class="admin-section-heading"><div><span class="section-kicker">Audience</span><h2 data-translate="subscribers">Subscribers</h2><p>Your growing beauty community.</p></div></div>
                     <table id="subscribers-table">
                         <thead>
                             <tr>
@@ -363,7 +427,7 @@
 
                 <!-- Complaints Section -->
                 <section id="complaints" class="admin-section" style="display: none;">
-                    <h2 data-translate="complaints">Complaints</h2>
+                    <div class="admin-section-heading"><div><span class="section-kicker">Customer care</span><h2 data-translate="complaints">Support inbox</h2><p>Review, organize, and resolve customer concerns.</p></div></div>
                     <table id="complaints-table">
                         <thead>
                             <tr>
@@ -386,12 +450,6 @@
             </div>
         </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 khiones beauty Admin Panel</p>
-        </div>
-    </footer>
 
     <script src="/js/i18n.js"></script>
     <script src="/js/admin.js"></script>
