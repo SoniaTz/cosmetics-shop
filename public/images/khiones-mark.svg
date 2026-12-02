@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Khiones Beauty Seal</title>
-  <desc id="desc">A circular K monogram with a graceful sculpted beauty profile</desc>
+  <title id="title">Khiones Beauty Cameo</title>
+  <desc id="desc">An original glamorous fashion-doll-inspired profile with a high ponytail</desc>
   <defs>
-    <mask id="beauty-seal">
+    <mask id="cameo-eye">
       <rect width="64" height="64" fill="#fff"/>
-      <path fill="#000" d="M11.5 17.5h6.2v12.1l10.7-12.1H36L23 31.8l13.6 15.4h-7.7L17.7 34.4v12.8h-6.2V17.5Z"/>
-      <path fill="#000" d="M43 1h21v62H37V54c6.4-.9 10.1-4.1 10.8-8.6.3-1.8-.8-3.1-.1-4.3.6-1.1 2.2-1.6 2.6-3.1 1.7-.4 3.1-1.2 3.8-2.3-1.4-.2-2.6-.9-3.3-1.9 3.1-.4 5.2-1.6 5.2-3.4 0-2-3.1-3.1-4.2-5.1C50.5 19.5 47.7 15.4 43 12V1Z"/>
-      <path fill="#000" d="M38.3 27.3c2.8-2.2 6-2.2 8.9 0-2.9 2.1-6.1 2.1-8.9 0Z"/>
+      <path fill="#000" d="M39.1 27.2c2.8-2.1 5.8-2.1 8.5 0-2.7 2.2-5.7 2.2-8.5 0Z"/>
     </mask>
   </defs>
-  <circle cx="32" cy="32" r="30" fill="#17151c" mask="url(#beauty-seal)"/>
+  <path fill="#17151c" fill-rule="evenodd" d="M32 1.5A30.5 30.5 0 1 1 32 62.5 30.5 30.5 0 0 1 32 1.5Zm0 5.8A24.7 24.7 0 1 0 32 56.7 24.7 24.7 0 0 0 32 7.3Z"/>
+  <g fill="#17151c" mask="url(#cameo-eye)">
+    <path d="M29.5 22.7C24.2 14.4 16.2 11.3 8.2 15.1c3.2 8.7 9.4 13.8 18.4 15.3l2.9-7.7Z"/>
+    <path d="M20.2 55.2c2.2-4.7 5.9-7.8 10.8-9.6-3.8-3.9-5.8-8.8-5.8-14.6 0-10.7 6.4-18.7 15.6-18.7 5.9 0 9.7 4 10.1 9.5.3 3.1 2.1 5.2 4.8 7.1 1.7 1.2 1.8 3.1.2 4.1-1.2.8-2.6 1.2-4.2 1.4 1.5.9 2.1 2 1.7 3-.4.9-1.5 1.5-3.3 1.9 1.4 1.2 1.5 2.4.3 3.3-1.2 5-4.5 8-10 8.1l1.3 4.5H20.2Z"/>
+  </g>
 </svg>
