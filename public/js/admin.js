@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('add-coupon-btn')?.addEventListener('click', () => {
     document.getElementById('coupon-form').reset();
+    resetCouponEditor();
     document.getElementById('coupon-form-modal').style.display = 'block';
   });
 
@@ -87,7 +88,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelector('.product-cancel-btn')?.addEventListener('click', () => {
     document.getElementById('product-form-modal').style.display = 'none';
   });
+  document.querySelector('.coupon-cancel-btn')?.addEventListener('click', () => {
+    document.getElementById('coupon-form-modal').style.display = 'none';
+  });
   setupProductMediaPreviews();
+  setupCouponEditor();
 
   document.querySelectorAll('.quick-action-list button').forEach(button => {
     button.addEventListener('click', () => openAdminSection(button.dataset.target));
@@ -168,6 +173,73 @@ function showExistingProductImage(imageName) {
   caption.textContent = 'Current product image';
   figure.append(image, caption);
   primaryPreview.replaceChildren(figure);
+}
+
+function setupCouponEditor() {
+  const codeInput = document.getElementById('coupon-code');
+  const typeSelect = document.getElementById('coupon-type');
+  const valueInput = document.getElementById('coupon-value');
+  const expirationInput = document.getElementById('coupon-expiration');
+  const maxUsesInput = document.getElementById('coupon-max-uses');
+  const typeChoices = document.querySelectorAll('input[name="coupon-type-choice"]');
+
+  codeInput?.addEventListener('input', () => {
+    codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    updateCouponPreview();
+  });
+  valueInput?.addEventListener('input', updateCouponPreview);
+  expirationInput?.addEventListener('change', updateCouponPreview);
+  maxUsesInput?.addEventListener('input', updateCouponPreview);
+
+  typeChoices.forEach((choice) => {
+    choice.addEventListener('change', () => {
+      if (!choice.checked || !typeSelect) return;
+      typeSelect.value = choice.value;
+      updateCouponEditorType(choice.value);
+      updateCouponPreview();
+    });
+  });
+}
+
+function updateCouponEditorType(type) {
+  const prefix = document.getElementById('coupon-value-prefix');
+  const hint = document.getElementById('coupon-value-hint');
+  const valueInput = document.getElementById('coupon-value');
+  if (prefix) prefix.textContent = type === 'percentage' ? '%' : '€';
+  if (hint) hint.textContent = type === 'percentage'
+    ? 'Enter a value from 1 to 100.'
+    : 'Enter the euro amount to deduct.';
+  if (valueInput) valueInput.max = type === 'percentage' ? '100' : '';
+}
+
+function updateCouponPreview() {
+  const code = document.getElementById('coupon-code')?.value || 'GLOW20';
+  const type = document.getElementById('coupon-type')?.value || 'percentage';
+  const value = document.getElementById('coupon-value')?.value || '20';
+  const expiration = document.getElementById('coupon-expiration')?.value;
+  const maxUses = document.getElementById('coupon-max-uses')?.value;
+  const previewCode = document.getElementById('coupon-preview-code');
+  const previewValue = document.getElementById('coupon-preview-value');
+  const previewExpiry = document.getElementById('coupon-preview-expiry');
+  const previewUsage = document.getElementById('coupon-preview-usage');
+
+  if (previewCode) previewCode.textContent = code;
+  if (previewValue) previewValue.textContent = type === 'percentage' ? `${value}% OFF` : `€${value} OFF`;
+  if (previewExpiry) {
+    previewExpiry.textContent = expiration
+      ? new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(`${expiration}T00:00:00`))
+      : 'No expiration';
+  }
+  if (previewUsage) previewUsage.textContent = maxUses ? `${maxUses} redemptions` : 'Unlimited';
+}
+
+function resetCouponEditor() {
+  const typeSelect = document.getElementById('coupon-type');
+  const percentageChoice = document.querySelector('input[name="coupon-type-choice"][value="percentage"]');
+  if (typeSelect) typeSelect.value = 'percentage';
+  if (percentageChoice) percentageChoice.checked = true;
+  updateCouponEditorType('percentage');
+  updateCouponPreview();
 }
 
 async function handleLogin(e) {
@@ -477,6 +549,16 @@ async function loadCoupons() {
 
 async function handleCouponSubmit(e) {
   e.preventDefault();
+  const discountType = document.getElementById('coupon-type').value;
+  const discountValue = parseFloat(document.getElementById('coupon-value').value);
+  if (discountType === 'percentage' && (discountValue <= 0 || discountValue > 100)) {
+    alert('Percentage discounts must be between 1 and 100.');
+    return;
+  }
+  if (discountType === 'fixed_amount' && discountValue <= 0) {
+    alert('Fixed discounts must be greater than zero.');
+    return;
+  }
 
   try {
     const response = await fetch('/api/coupons', {
@@ -487,8 +569,8 @@ async function handleCouponSubmit(e) {
       },
       body: JSON.stringify({
         code: document.getElementById('coupon-code').value,
-        discount_type: document.getElementById('coupon-type').value,
-        discount_value: parseFloat(document.getElementById('coupon-value').value),
+        discount_type: discountType,
+        discount_value: discountValue,
         expiration_date: document.getElementById('coupon-expiration').value,
         max_uses: parseInt(document.getElementById('coupon-max-uses').value) || null
       })

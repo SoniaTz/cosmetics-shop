@@ -359,39 +359,115 @@
                 </section>
 
                 <!-- Add Coupon Form -->
-                <div id="coupon-form-modal" class="modal" style="display: none;">
-                    <div class="modal-content">
-                        <span class="close">&times;</span>
-                        <h3 data-translate="add_product">Add Coupon</h3>
+                <div id="coupon-form-modal" class="modal coupon-editor-modal" style="display: none;">
+                    <div class="modal-content coupon-editor">
+                        <header class="campaign-editor-header">
+                            <div>
+                                <span class="section-kicker">Promotions / Campaign editor</span>
+                                <h3>Add coupon</h3>
+                                <p>Create a clear, controlled incentive for your customers.</p>
+                            </div>
+                            <button type="button" class="close campaign-editor-close" aria-label="Close coupon editor">&times;</button>
+                        </header>
+
                         <form id="coupon-form">
-                            <div class="form-group">
-                                <label>Code</label>
-                                <input type="text" id="coupon-code" required>
+                            <div class="campaign-editor-layout">
+                                <div class="campaign-editor-main">
+                                    <section class="editor-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">01</span>
+                                            <div><h4>Campaign identity</h4><p>Give customers a short, memorable promotion code.</p></div>
+                                        </div>
+                                        <div class="form-group coupon-code-field">
+                                            <label for="coupon-code">Coupon code</label>
+                                            <div class="coupon-code-input"><i class="fa-solid fa-ticket"></i><input type="text" id="coupon-code" maxlength="24" placeholder="GLOW20" autocomplete="off" required></div>
+                                            <small class="field-hint">Codes are automatically formatted in uppercase.</small>
+                                        </div>
+                                    </section>
+
+                                    <section class="editor-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">02</span>
+                                            <div><h4>Discount value</h4><p>Choose how the offer changes the customer’s total.</p></div>
+                                        </div>
+                                        <div class="discount-type-grid">
+                                            <label class="discount-type-option">
+                                                <input type="radio" name="coupon-type-choice" value="percentage" checked>
+                                                <span class="discount-option-icon"><i class="fa-solid fa-percent"></i></span>
+                                                <span><strong>Percentage</strong><small>Take a percentage off the order value</small></span>
+                                                <i class="fa-solid fa-circle-check"></i>
+                                            </label>
+                                            <label class="discount-type-option">
+                                                <input type="radio" name="coupon-type-choice" value="fixed_amount">
+                                                <span class="discount-option-icon"><i class="fa-solid fa-euro-sign"></i></span>
+                                                <span><strong>Fixed amount</strong><small>Take a specific euro amount off</small></span>
+                                                <i class="fa-solid fa-circle-check"></i>
+                                            </label>
+                                        </div>
+                                        <select id="coupon-type" aria-label="Discount type">
+                                            <option value="percentage" data-translate="percentage">Percentage</option>
+                                            <option value="fixed_amount" data-translate="fixed_amount">Fixed Amount</option>
+                                        </select>
+                                        <div class="form-group campaign-value-field">
+                                            <label data-translate="discount_value">Discount value</label>
+                                            <div class="campaign-value-input"><span id="coupon-value-prefix">%</span><input type="number" id="coupon-value" min="0" step="0.01" placeholder="20" required></div>
+                                            <small id="coupon-value-hint" class="field-hint">Enter a value from 1 to 100.</small>
+                                        </div>
+                                    </section>
+
+                                    <section class="editor-card">
+                                        <div class="editor-card-heading">
+                                            <span class="editor-step">03</span>
+                                            <div><h4>Availability</h4><p>Control when the promotion ends and how often it can be redeemed.</p></div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label data-translate="expiration_date">Expiration date</label>
+                                                <input type="date" id="coupon-expiration">
+                                                <small class="field-hint">Leave empty for no expiration.</small>
+                                            </div>
+                                            <div class="form-group">
+                                                <label data-translate="max_uses">Maximum redemptions</label>
+                                                <input type="number" id="coupon-max-uses" min="1" placeholder="Unlimited">
+                                                <small class="field-hint">Leave empty for unlimited uses.</small>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <aside class="campaign-editor-aside">
+                                    <section class="campaign-preview">
+                                        <span class="section-kicker">Customer preview</span>
+                                        <div class="coupon-ticket">
+                                            <div class="coupon-ticket-main">
+                                                <span class="coupon-preview-brand">KHIONES BEAUTY</span>
+                                                <strong id="coupon-preview-value">20% OFF</strong>
+                                                <p>on your next beauty ritual</p>
+                                            </div>
+                                            <div class="coupon-ticket-code">
+                                                <small>USE CODE</small>
+                                                <strong id="coupon-preview-code">GLOW20</strong>
+                                            </div>
+                                        </div>
+                                        <div class="campaign-preview-details">
+                                            <div><span>Status</span><strong><i></i> Ready</strong></div>
+                                            <div><span>Expires</span><strong id="coupon-preview-expiry">No expiration</strong></div>
+                                            <div><span>Usage</span><strong id="coupon-preview-usage">Unlimited</strong></div>
+                                        </div>
+                                    </section>
+                                    <div class="editor-readiness">
+                                        <div><i class="fa-solid fa-circle-check"></i><span><strong>Campaign quality guide</strong><small>Use short codes, a meaningful value, and a clear redemption limit.</small></span></div>
+                                    </div>
+                                </aside>
                             </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label data-translate="discount_type">Type</label>
-                                    <select id="coupon-type">
-                                        <option value="percentage" data-translate="percentage">Percentage</option>
-                                        <option value="fixed_amount" data-translate="fixed_amount">Fixed Amount</option>
-                                    </select>
+
+                            <footer class="product-editor-actions campaign-editor-actions">
+                                <p><i class="fa-solid fa-shield-halved"></i> Promotion rules are validated before creation.</p>
+                                <div>
+                                    <button type="button" class="btn btn-secondary coupon-cancel-btn">Cancel</button>
+                                    <button type="submit" class="btn btn-primary"><span data-translate="save">Create coupon</span> <i class="fa-solid fa-arrow-right"></i></button>
                                 </div>
-                                <div class="form-group">
-                                    <label data-translate="discount_value">Value</label>
-                                    <input type="number" id="coupon-value" step="0.01" required>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label data-translate="expiration_date">Expiration Date</label>
-                                    <input type="date" id="coupon-expiration">
-                                </div>
-                                <div class="form-group">
-                                    <label data-translate="max_uses">Max Uses</label>
-                                    <input type="number" id="coupon-max-uses">
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-primary" data-translate="save">Save</button>
+                            </footer>
                         </form>
                     </div>
                 </div>
