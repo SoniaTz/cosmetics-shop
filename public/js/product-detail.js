@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             </div>
             ` : ''}
           </div>
-          ` : `<img src="/images/${product.image}" alt="${name}" onerror="this.src='/images/default.jpg'">`}
+          ` : `<img src="/images/${product.image}" alt="${name}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">`}
         </div>
         <div class="product-detail-info">
           <h1>${name}</h1>
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           return `
             <div class="product-card" onclick="window.location.href='/${window.currentLanguage === 'el' ? 'el/' : ''}product/${product.id}'">
               <div class="product-image">
-                <img src="/images/${product.image}" alt="${window.currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.src='/images/default.jpg'">
+                <img src="/images/${product.image}" alt="${window.currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
               </div>
               <div class="product-info">
                 <p class="brand">${product.brand}</p>

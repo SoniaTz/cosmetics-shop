@@ -24,7 +24,7 @@ function displayCart() {
     <div class="cart-table">
       ${cart.items.map(item => `
         <div class="cart-item">
-          <span><img src="/images/${item.image}" alt="${currentLanguage === 'en' ? item.name_en : item.name_el}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;" onerror="this.src='/images/default.jpg'"></span>
+          <span><img src="/images/${item.image}" alt="${currentLanguage === 'en' ? item.name_en : item.name_el}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;" onerror="this.onerror=null;this.src='/images/khiones-hero.png'"></span>
           <span>${currentLanguage === 'en' ? item.name_en : item.name_el}</span>
           <span style="margin-right: 50px;">€${item.price.toFixed(2)}</span>
           <input type="number" value="${item.quantity}" min="1" 

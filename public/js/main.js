@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `
         <div class="product-card" onclick="window.location.href='/${currentLanguage === 'el' ? 'el/' : ''}product/${product.id}'">
           <div class="product-image">
-            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.src='/images/default.jpg'">
+            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
           </div>
           <div class="product-info">
             <p class="brand">${product.brand}</p>
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `
         <div class="product-card" onclick="window.location.href='/${currentLanguage === 'el' ? 'el/' : ''}product/${product.id}'">
           <div class="product-image">
-            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.src='/images/default.jpg'">
+            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
           </div>
           <div class="product-info">
             <p class="brand">${product.brand}</p>

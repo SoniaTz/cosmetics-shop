@@ -16,9 +16,15 @@
     </script>
 </head>
 <body>
+    <div class="announcement-bar">
+        <p>Complimentary delivery in Greece on orders over €60</p>
+        <a href="/products">Discover the collection <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
     <nav class="navbar">
         <div class="container">
-            <a href="/"><img src="/images/logo.png" alt="khiones beauty" class="logo-img"></a>
+            <a href="/" class="wordmark" aria-label="Khiones Beauty home">
+                <span>KHIONES</span><small>BEAUTY</small>
+            </a>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="/" class="active" data-translate="home">Home</a></li>
                 <li><a href="/products" data-translate="products">Shop</a></li>
@@ -45,30 +51,54 @@
 
     <main>
         <section class="hero">
-            <div class="hero-content">
-                <h1 data-translate="welcome">Korean Cosmetics</h1>
-                <p class="hero-subtitle">Take care of your skin</p>
-                <a href="/products" class="btn btn-primary" data-translate="shop_now">Shop Now</a>
-            </div>
-            <div class="hero-image">
-                <img src="/images/header4.png" alt="Hero Image">
+            <div class="hero-orb hero-orb-one"></div>
+            <div class="hero-orb hero-orb-two"></div>
+            <div class="hero-grid container">
+                <div class="hero-content">
+                    <span class="eyebrow">Seoul science · Mediterranean soul</span>
+                    <h1>Skin, elevated<br><em>to an art form.</em></h1>
+                    <p class="hero-subtitle">High-performance Korean skincare, thoughtfully curated for luminous, resilient skin.</p>
+                    <div class="hero-actions">
+                        <a href="/products" class="btn btn-primary" data-translate="shop_now">Shop the ritual</a>
+                        <a href="/about" class="text-link">Our philosophy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="hero-proof">
+                        <div><strong>4.9</strong><span>community rating</span></div>
+                        <div><strong>30+</strong><span>cult formulas</span></div>
+                        <div><strong>24h</strong><span>dispatch</span></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image">
+                        <img src="/images/khiones-hero.png" alt="Khiones luxury Korean skincare collection">
+                    </div>
+                    <div class="floating-card floating-card-top">
+                        <span class="pulse"></span>
+                        <div><small>DERMATOLOGIST TESTED</small><strong>Barrier-safe formulas</strong></div>
+                    </div>
+                    <div class="floating-card floating-card-bottom">
+                        <span class="floating-number">01</span>
+                        <div><small>THE GLOW EDIT</small><strong>Your 3-step ritual</strong></div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="promo-banners">
             <div class="container">
+                <p class="eyebrow centered">The Khiones standard</p>
                 <div class="promo-grid">
                     <div class="promo-card">
-                        <img src="/images/khione.nonstopdeals.jpg" alt="Non-stop Deals">
-                        <p>Non Stop Deals</p>
+                        <span class="promo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                        <div><h3>Curated, never crowded</h3><p>Only formulas with proven ingredients and exceptional sensoriality make our edit.</p></div>
                     </div>
                     <div class="promo-card">
-                        <img src="/images/khiones.shipping.png" alt="Free Shipping">
-                        <p>Free Shipping</p>
+                        <span class="promo-icon"><i class="fa-solid fa-leaf"></i></span>
+                        <div><h3>Conscious by design</h3><p>Skin-respecting essentials selected with care for you and the planet.</p></div>
                     </div>
                     <div class="promo-card">
-                        <img src="/images/khiones.support.jpg" alt="Support">
-                        <p>24/7 Support</p>
+                        <span class="promo-icon"><i class="fa-solid fa-comments"></i></span>
+                        <div><h3>Real skin guidance</h3><p>Personal support to help you build a ritual that works beautifully.</p></div>
                     </div>
                 </div>
             </div>
@@ -76,39 +106,52 @@
 
         <section class="new-arrivals">
             <div class="container">
-                <h2 data-translate="new_arrivals">New Arrivals</h2>
-                <p class="section-subtitle" style="color: #f1ab13;">High Quality Products</p>
+                <div class="section-heading">
+                    <div><span class="eyebrow">Just landed</span><h2 data-translate="new_arrivals">New rituals</h2></div>
+                    <p>Future-facing formulas, sensorial textures, and your next skincare obsession.</p>
+                </div>
                 <div class="products-grid" id="new-arrivals-products">
                     <!-- Products loaded by JavaScript -->
                 </div>
-                <div class="text-center">
-                    <a href="/products" class="btn btn-secondary" data-translate="view_all">View All</a>
+                <div class="text-center"><a href="/products" class="text-link" data-translate="view_all">Explore all new arrivals <i class="fa-solid fa-arrow-right"></i></a></div>
+            </div>
+        </section>
+
+        <section class="editorial-callout">
+            <div class="container editorial-grid">
+                <div class="editorial-number">03</div>
+                <div>
+                    <span class="eyebrow">The skin reset</span>
+                    <h2>Three steps.<br>One luminous result.</h2>
                 </div>
+                <p>Cleanse with intention. Flood skin with hydration. Seal in a soft, glass-like glow. A ritual designed to feel as beautiful as the result.</p>
+                <a href="/products" class="round-link" aria-label="Shop the skin reset"><i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </section>
 
         <section class="featured">
             <div class="container">
-                <h2 data-translate="featured_products">Featured Products</h2>
-                <p class="find-favorite">Find Your Favorite</p>
+                <div class="section-heading">
+                    <div><span class="eyebrow">Community icons</span><h2 data-translate="featured_products">Most loved</h2></div>
+                    <p>The formulas our community returns to, empties, and recommends.</p>
+                </div>
                 <div class="products-grid" id="featured-products">
                     <!-- Products loaded by JavaScript -->
                 </div>
-                <div class="text-center">
-                    <a href="/products" class="btn btn-secondary" data-translate="view_all">View All</a>
-                </div>
+                <div class="text-center"><a href="/products" class="text-link" data-translate="view_all">Shop all bestsellers <i class="fa-solid fa-arrow-right"></i></a></div>
             </div>
         </section>
 
         <section class="newsletter">
             <div class="container">
                 <div class="newsletter-text">
-                    <h2 data-translate="subscribe_newsletter">Subscribe to Newsletter</h2>
-                    <p class="newsletter-subtitle">Get E-mail updates about our latest shop and <span class="highlight">special offers</span>.</p>
+                    <span class="eyebrow">The beauty dispatch</span>
+                    <h2 data-translate="subscribe_newsletter">Good skin, delivered.</h2>
+                    <p class="newsletter-subtitle">New launches, expert notes, and private offers. No noise, just the good stuff.</p>
                 </div>
                 <form class="newsletter-form" id="newsletter-form">
                     <input type="email" placeholder="Enter your email" data-translate="newsletter_placeholder" required>
-                    <button type="submit" class="btn btn-primary" data-translate="subscribe">Subscribe</button>
+                    <button type="submit" class="btn btn-primary" data-translate="subscribe">Join the list</button>
                 </form>
             </div>
         </section>
@@ -118,7 +161,8 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="/images/logo.png" alt="khiones beauty" class="logo-img">
+                    <a href="/" class="wordmark wordmark-light"><span>KHIONES</span><small>BEAUTY</small></a>
+                    <p>Advanced Korean skincare,<br>curated in Athens.</p>
                 </div>
                 <div class="footer-sections">
                     <div class="footer-section">

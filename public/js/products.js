@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return `
         <div class="product-card" onclick="window.location.href='/${currentLanguage === 'el' ? 'el/' : ''}product/${product.id}'">
           <div class="product-image">
-            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.src='/images/default.jpg'">
+            <img src="/images/${product.image}" alt="${currentLanguage === 'en' ? product.name_en : product.name_el}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
           </div>
           <div class="product-info">
             <p class="brand">${product.brand}</p>
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (matches.length > 0) {
         autocomplete.innerHTML = matches.map(p => `
           <div class="autocomplete-item" onclick="window.location.href='/${currentLanguage === 'el' ? 'el/' : ''}product/${p.id}'" style="padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px;">
-            <img src="/images/${p.image}" alt="${p.name_en}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px;" onerror="this.src='/images/default.jpg'">
+            <img src="/images/${p.image}" alt="${p.name_en}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px;" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
             <div>
               <div style="font-weight: bold; font-size: 12px;">${currentLanguage === 'en' ? p.name_en : p.name_el}</div>
               <div style="color: #666; font-size: 12px;">${p.brand} - €${p.price.toFixed(2)}</div>

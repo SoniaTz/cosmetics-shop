@@ -26,7 +26,7 @@ class Cart {
         name_el: product.name_el,
         price: product.price,
         quantity: product.quantity || 1,
-        image: product.image || 'default.jpg'
+        image: product.image || 'khiones-hero.png'
       });
     }
     

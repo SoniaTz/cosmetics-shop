@@ -127,7 +127,7 @@ function loadWishlistPreview() {
                 <div class="wishlist-products-grid">
                     ${wishlistProducts.map(product => `
                         <div class="wishlist-product-card" onclick="window.location.href='/${currentLanguage === 'el' ? 'el/' : ''}product/${product.id}'">
-                            <img src="/images/${product.image}" alt="${product.name_en}" onerror="this.src='/images/default.jpg'">
+                            <img src="/images/${product.image}" alt="${product.name_en}" onerror="this.onerror=null;this.src='/images/khiones-hero.png'">
                             <div class="wishlist-product-info">
                                 <h4>${currentLanguage === 'en' ? product.name_en : product.name_el}</h4>
                                 <p class="price">€${product.price.toFixed(2)}</p>
