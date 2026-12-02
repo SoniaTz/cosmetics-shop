@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Khiones Beauty snow blossom mark</title>
-  <path fill="#17151c" fill-rule="evenodd" d="M32 2c7.7 7.2 11.6 13.6 11.6 19.1 0 1.7-.4 3.2-1.1 4.6 1.4-.7 2.9-1.1 4.6-1.1C52.6 24.6 59 28.5 62 32c-3 3.5-9.4 7.4-14.9 7.4-1.7 0-3.2-.4-4.6-1.1.7 1.4 1.1 2.9 1.1 4.6C43.6 48.4 39.7 54.8 32 62c-7.7-7.2-11.6-13.6-11.6-19.1 0-1.7.4-3.2 1.1-4.6-1.4.7-2.9 1.1-4.6 1.1C11.4 39.4 5 35.5 2 32c3-3.5 9.4-7.4 14.9-7.4 1.7 0 3.2.4 4.6 1.1-.7-1.4-1.1-2.9-1.1-4.6C20.4 15.6 24.3 9.2 32 2Zm0 21.3-8.7 8.7 8.7 8.7 8.7-8.7-8.7-8.7Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Khiones Beauty monogram</title>
+  <desc id="desc">A refined K formed by a cosmetic petal and serum drop</desc>
+  <g fill="#17151c">
+    <path d="M13.5 5.5c4.6 1.1 9.1 1.1 13.7 0-1.2 12.3-1.2 39.7 0 52.9-4.6-1.1-9.1-1.1-13.7 0 1.5-13.2 1.5-40.6 0-52.9Z"/>
+    <path d="M24.2 31.8C31.8 17.2 43 7.9 59 4.8c-1.7 14.7-11.6 25.8-32.8 31.4l-2-4.4Z"/>
+    <path d="M24.8 32.6c16.9 3.5 28.1 12.8 34.1 27-16.4-.8-28-8.2-35.9-23.2l1.8-3.8Z"/>
+  </g>
 </svg>

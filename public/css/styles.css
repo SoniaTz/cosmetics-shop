@@ -2628,8 +2628,8 @@ h1, h2, h3, h4 { line-height: 1.04; }
   text-decoration: none;
 }
 .brand-logo > img {
-  width: 39px;
-  height: 39px;
+  width: 41px;
+  height: 41px;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -2639,17 +2639,17 @@ h1, h2, h3, h4 { line-height: 1.04; }
   align-items: flex-start;
 }
 .brand-logo strong {
-  font-family: 'Manrope', sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: .16em;
+  font-family: 'Noto Serif Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .13em;
 }
 .brand-logo small {
-  margin-top: 5px;
+  margin-top: 4px;
   font-family: 'Manrope', sans-serif;
   font-size: 6px;
   font-weight: 600;
-  letter-spacing: .55em;
+  letter-spacing: .62em;
 }
 .brand-logo-light { color: #fff; }
 .brand-logo-light > img { filter: invert(1); }
