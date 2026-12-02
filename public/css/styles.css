@@ -5936,13 +5936,13 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   min-height: 145px;
   padding: 28px 4px;
   display: grid;
-  grid-template-columns: 30px 44px minmax(0, 1fr) auto;
+  grid-template-columns: 30px 44px minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: center;
   column-gap: 18px;
   color: var(--ink);
   background: transparent;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   overflow: visible;
   transition: padding .25s ease, color .25s ease;
 }
@@ -5984,14 +5984,6 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   grid-row: 2;
   align-self: start;
 }
-.contact-page .contact-card small {
-  grid-column: 4;
-  grid-row: 1 / 3;
-  max-width: 145px;
-  margin: 0;
-  text-align: right;
-}
-
 @media (max-width: 980px) {
   .contact-page .contact-intro {
     grid-template-columns: 1fr;
@@ -6012,11 +6004,4 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   .contact-page .contact-card:hover { padding-left: 5px; padding-right: 5px; }
   .contact-page .contact-card > i { width: 36px; height: 36px; font-size: 12px; }
   .contact-page .contact-card h3 { font-size: 21px; }
-  .contact-page .contact-card small {
-    grid-column: 3;
-    grid-row: 3;
-    max-width: none;
-    margin-top: 10px;
-    text-align: left;
-  }
 }
