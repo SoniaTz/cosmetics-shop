@@ -5938,7 +5938,6 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
     linear-gradient(125deg, #211927, #382a41 72%, #45344d);
   border-radius: 22px;
   box-shadow: 0 32px 90px rgba(43, 31, 50, .16);
-  font-family: 'Manrope', sans-serif;
 }
 .contact-page .contact-info::before {
   content: "";
@@ -5966,8 +5965,15 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
   background: transparent;
   overflow: visible;
   text-align: left;
+  text-decoration: none !important;
   transition: color .25s ease, transform .25s ease;
 }
+.contact-page .contact-card:hover,
+.contact-page .contact-card:focus,
+.contact-page .contact-card:visited {
+  text-decoration: none !important;
+}
+.contact-page .contact-card * { text-decoration: none !important; }
 .contact-page .contact-card::after {
   content: "";
   position: absolute;
@@ -6020,16 +6026,14 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
 .contact-page .contact-card h3 {
   margin: 0 0 11px;
   color: #fff;
-  font-family: 'Manrope', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.02em;
+  font-family: 'Noto Serif Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: -.03em;
 }
 .contact-page .contact-card p {
   color: #aaa1ae;
-  font-family: 'Manrope', sans-serif;
   font-size: 11px;
-  letter-spacing: .015em;
   transition: color .25s ease;
 }
 .contact-page .contact-card:hover p { color: #ddd7df; }
@@ -6062,5 +6066,5 @@ footer { padding: 78px 0 26px; background: #121116; color: #fff; }
     margin: 40px 0 24px;
     font-size: 14px;
   }
-  .contact-page .contact-card h3 { font-size: 18px; }
+  .contact-page .contact-card h3 { font-size: 25px; }
 }
