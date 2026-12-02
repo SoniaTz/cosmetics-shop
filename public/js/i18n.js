@@ -93,33 +93,32 @@ window.changeLanguage = async function(lang) {
 
 // Switch language while staying on the same page (with ID if applicable)
 window.switchLanguage = async function(lang) {
-  // Set language in localStorage BEFORE navigating
   localStorage.setItem('language', lang);
-  
-  const currentPath = window.location.pathname;
-  const pathParts = currentPath.split('/').filter(part => part !== '');
-  let newPath = '';
-  
-  // Check if we're on a page with an ID (like /product/1 or /el/product/1)
-  const isEnglishPage = pathParts[0] === 'product';
-  const isGreekPage = pathParts[0] === 'el' && pathParts[1] === 'product';
-  
-  if (isEnglishPage && pathParts.length >= 2) {
-    // /product/1 -> /el/product/1
-    newPath = `/el/product/${pathParts[1]}`;
-  } else if (isGreekPage && pathParts.length >= 3) {
-    // /el/product/1 -> /product/1
-    newPath = `/product/${pathParts[2]}`;
-  } else if (pathParts[0] === 'products') {
-    // /products -> /el/products
-    newPath = lang === 'el' ? '/el/products' : '/products';
-  } else if (pathParts[0] === 'el' && pathParts[1] === 'products') {
-    // /el/products -> /products
-    newPath = '/products';
-  } else {
-    // Default: just switch root path
-    newPath = lang === 'el' ? '/el' : '/';
+
+  let currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  // Normalize direct static-file URLs to the clean routes used by Express.
+  const fileName = currentPath.split('/').pop();
+  if (fileName && fileName.endsWith('.html')) {
+    if (fileName === 'index.html' || fileName === 'index-el.html') {
+      currentPath = fileName === 'index-el.html' ? '/el' : '/';
+    } else if (fileName.endsWith('-el.html')) {
+      currentPath = `/el/${fileName.slice(0, -8)}`;
+    } else {
+      currentPath = `/${fileName.slice(0, -5)}`;
+    }
   }
-  
-  window.location.href = newPath;
+
+  let newPath;
+  if (lang === 'el') {
+    newPath = currentPath === '/'
+      ? '/el'
+      : (currentPath === '/el' || currentPath.startsWith('/el/') ? currentPath : `/el${currentPath}`);
+  } else {
+    newPath = currentPath === '/el'
+      ? '/'
+      : (currentPath.startsWith('/el/') ? currentPath.slice(3) : currentPath);
+  }
+
+  window.location.href = `${newPath}${window.location.search}${window.location.hash}`;
 };
