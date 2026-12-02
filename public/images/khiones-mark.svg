@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Khiones Beauty lipstick mark</title>
-  <desc id="desc">A bold, minimal lipstick silhouette</desc>
+  <title id="title">Khiones Beauty Kiss Bloom mark</title>
+  <desc id="desc">Two sculpted lips forming a four-petal beauty bloom</desc>
   <g fill="#17151c">
-    <path d="M23 31V18.7C23 11.8 28.1 5.8 35 4.6L41 3.5v10.9c0 3.6-1.3 7-3.8 9.7L30.8 31H23Z"/>
-    <path d="M18 29h28a4 4 0 0 1 4 4v8H14v-8a4 4 0 0 1 4-4Z"/>
-    <path d="M17 41h30v15.5a4.5 4.5 0 0 1-4.5 4.5h-21a4.5 4.5 0 0 1-4.5-4.5V41Z"/>
+    <path d="M3 30.7C11.3 20 20.1 15.5 31.9 24.8c11.8-9.3 20.7-4.8 29.1 5.9-10.8-.1-20.5.4-29.1 2.5C23.3 31.1 13.6 30.6 3 30.7Z"/>
+    <path d="M3 33.5c10.6.1 20.3-.4 28.9-2.5 8.6 2.1 18.3 2.6 29.1 2.5C52.6 44.2 43.7 49.8 31.9 50.8 20.1 49.8 11.3 44.2 3 33.5Z"/>
   </g>
 </svg>
