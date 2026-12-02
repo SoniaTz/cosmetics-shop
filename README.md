@@ -118,7 +118,6 @@ npm start
 ```env
 # Stripe Keys (Get from https://stripe.com)
 STRIPE_SECRET_KEY=sk_test_your_key
-STRIPE_PUBLIC_KEY=pk_test_your_key
 
 # Admin Credentials
 ADMIN_USERNAME=admin
@@ -350,7 +349,7 @@ npm start
 ```
 
 ### Stripe Issues
-- Verify publishable and secret keys
+- Verify the server-side secret key
 - Check Stripe account is active
 - Test with test cards first
 

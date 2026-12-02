@@ -1,20 +1,11 @@
-let stripe;
-let elements;
-let cardElement;
 let selectedShippingMethod = null;
 let appliedCoupon = null;
 let appliedDiscount = 0;
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Initialize Stripe
-  const publishableKey = 'pk_test_51234567890'; // Replace with your Stripe key
-  stripe = Stripe(publishableKey);
-  elements = stripe.elements();
-  cardElement = elements.create('card');
-  cardElement.mount('#card-element');
-
   // Load shipping methods
   await loadShippingMethods();
+  await loadAppliedCoupon();
 
   // Display order summary
   displayCheckoutSummary();
@@ -25,6 +16,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Form submission
   document.getElementById('checkout-form').addEventListener('submit', handleCheckout);
 });
+
+async function loadAppliedCoupon() {
+  const couponCode = localStorage.getItem('appliedCoupon');
+  if (!couponCode) return;
+
+  try {
+    const response = await fetch('/api/validate-coupon', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: couponCode })
+    });
+    if (!response.ok) {
+      localStorage.removeItem('appliedCoupon');
+      return;
+    }
+    const { coupon } = await response.json();
+    appliedCoupon = coupon;
+    appliedDiscount = coupon.discount_type === 'percentage'
+      ? cart.getTotal() * (Number(coupon.discount_value) / 100)
+      : Math.min(Number(coupon.discount_value), cart.getTotal());
+  } catch (error) {
+    console.error('Unable to load coupon:', error);
+  }
+}
 
 async function loadSavedDeliveryInfo() {
   const userToken = localStorage.getItem('userToken');
@@ -152,6 +167,8 @@ function updateTotal(subtotal, shippingCost) {
 
 async function handleCheckout(e) {
   e.preventDefault();
+  const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+  const paymentError = document.getElementById('card-errors');
 
   if (cart.items.length === 0) {
     alert(t('empty_cart'));
@@ -165,6 +182,11 @@ async function handleCheckout(e) {
 
   // Create Stripe checkout session
   try {
+    submitButton.disabled = true;
+    submitButton.classList.add('is-loading');
+    submitButton.textContent = currentLanguage === 'el' ? 'Μετάβαση στην ασφαλή πληρωμή…' : 'Opening secure payment…';
+    if (paymentError) paymentError.textContent = '';
+
     const couponCode = localStorage.getItem('appliedCoupon');
     const response = await fetch('/api/create-checkout-session', {
       method: 'POST',
@@ -172,11 +194,19 @@ async function handleCheckout(e) {
       body: JSON.stringify({
         items: cart.items,
         couponCode: couponCode,
-        shippingMethod: selectedShippingMethod
+        shippingMethod: selectedShippingMethod,
+        email: document.getElementById('email').value,
+        language: currentLanguage
       })
     });
 
-    const { sessionId } = await response.json();
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'Unable to start checkout');
+    }
+    if (!result.url) {
+      throw new Error('Secure checkout URL was not returned');
+    }
     
     // Save checkout data to localStorage
     localStorage.setItem('checkoutData', JSON.stringify({
@@ -188,31 +218,16 @@ async function handleCheckout(e) {
       postalCode: document.getElementById('postalCode').value,
       country: document.getElementById('country').value,
       phone: document.getElementById('phone').value,
-      items: cart.items,
-      shippingMethod: selectedShippingMethod,
-      couponCode: couponCode
+      shippingMethod: selectedShippingMethod
     }));
 
-    // Redirect to Stripe checkout
-    const stripeCheckout = await stripe.redirectToCheckout({
-      sessionId: sessionId
-    });
-
-    if (stripeCheckout.error) {
-      alert(stripeCheckout.error.message);
-    }
+    // Stripe Checkout is hosted by Stripe; no publishable key is exposed here.
+    window.location.assign(result.url);
   } catch (error) {
     console.error('Checkout error:', error);
-    alert(t('error_message'));
+    if (paymentError) paymentError.textContent = error.message;
+    submitButton.disabled = false;
+    submitButton.classList.remove('is-loading');
+    submitButton.textContent = currentLanguage === 'el' ? 'Μετάβαση στην πληρωμή' : 'Continue to secure payment';
   }
 }
-
-// Handle card errors
-cardElement.addEventListener('change', (event) => {
-  const displayError = document.getElementById('card-errors');
-  if (event.error) {
-    displayError.textContent = event.error.message;
-  } else {
-    displayError.textContent = '';
-  }
-});

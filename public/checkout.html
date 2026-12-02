@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
     <script src="https://kit.fontawesome.com/895afe9ce2.js" crossorigin="anonymous"></script>
-    <script src="https://js.stripe.com/v3/"></script>
     <script>
       localStorage.setItem('language', 'en');
     </script>
@@ -104,11 +103,18 @@
 
                         <fieldset>
                             <legend data-translate="payment_method">Payment Method</legend>
-                            <div id="card-element"></div>
+                            <div class="stripe-redirect-notice">
+                                <span><i class="fa-brands fa-stripe"></i></span>
+                                <div>
+                                    <strong>Secure payment with Stripe</strong>
+                                    <p>You’ll enter your card details on Stripe’s encrypted checkout after reviewing this order.</p>
+                                </div>
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
                             <div id="card-errors" role="alert"></div>
                         </fieldset>
 
-                        <button type="submit" class="btn btn-primary btn-full" data-translate="place_order">Place Order</button>
+                        <button type="submit" class="btn btn-primary btn-full">Continue to secure payment</button>
                     </form>
                 </section>
 

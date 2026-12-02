@@ -743,175 +743,237 @@ app.patch('/api/complaints/:id', requireAuth, (req, res) => {
 
 // ==================== STRIPE CHECKOUT ====================
 
-app.post('/api/create-checkout-session', (req, res) => {
-  const { items, couponCode, shippingMethod } = req.body;
+const dbGetAsync = (sql, params = []) => new Promise((resolve, reject) => {
+  db.get(sql, params, (err, row) => err ? reject(err) : resolve(row));
+});
 
-  if (!items || items.length === 0) {
-    return res.status(400).json({ error: 'No items in cart' });
-  }
-
-  db.get('SELECT * FROM shipping_methods WHERE id = ?', [shippingMethod], (err, shipping) => {
-    if (err) return res.status(500).json({ error: err.message });
-
-    const shippingCost = shipping ? shipping.price : 5;
-    let lineItems = [];
-    let total = 0;
-
-    const processItems = (index) => {
-      if (index >= items.length) {
-        finalizseCheckout();
-        return;
-      }
-
-      const item = items[index];
-      db.get('SELECT * FROM products WHERE id = ?', [item.id], (err, product) => {
-        if (err) return res.status(500).json({ error: err.message });
-        if (!product) return res.status(404).json({ error: 'Product not found' });
-
-        lineItems.push({
-          price_data: {
-            currency: 'eur',
-            product_data: {
-              name: product.name_en
-            },
-            unit_amount: Math.round(product.price * 100)
-          },
-          quantity: item.quantity
-        });
-
-        total += product.price * item.quantity;
-        processItems(index + 1);
-      });
-    };
-
-    const finalizseCheckout = async () => {
-      let discount = 0;
-
-      if (couponCode) {
-        await new Promise((resolve) => {
-          db.get('SELECT * FROM coupons WHERE code = ?', [couponCode.toUpperCase()], (err, coupon) => {
-            if (coupon) {
-              if (coupon.discount_type === 'percentage') {
-                discount = total * (coupon.discount_value / 100);
-              } else {
-                discount = coupon.discount_value;
-              }
-            }
-            resolve();
-          });
-        });
-      }
-
-      const finalTotal = total - discount + shippingCost;
-
-      lineItems.push({
-        price_data: {
-          currency: 'eur',
-          product_data: {
-            name: 'Shipping'
-          },
-          unit_amount: Math.round(shippingCost * 100)
-        },
-        quantity: 1
-      });
-
-      try {
-        const session = await stripe.checkout.sessions.create({
-          payment_method_types: ['card'],
-          line_items: lineItems,
-          mode: 'payment',
-          success_url: `${process.env.DOMAIN || 'http://localhost:3000'}/success?session_id={CHECKOUT_SESSION_ID}`,
-          cancel_url: `${process.env.DOMAIN || 'http://localhost:3000'}/cancel`,
-          metadata: {
-            coupon: couponCode || '',
-            shipping_method: shippingMethod
-          }
-        });
-
-        res.json({ sessionId: session.id });
-      } catch (error) {
-        res.status(500).json({ error: error.message });
-      }
-    };
-
-    processItems(0);
+const dbRunAsync = (sql, params = []) => new Promise((resolve, reject) => {
+  db.run(sql, params, function(err) {
+    if (err) reject(err);
+    else resolve({ lastID: this.lastID, changes: this.changes });
   });
 });
 
-app.post('/api/process-payment', (req, res) => {
-  const { sessionId, email, firstName, lastName, address, city, postalCode, country, phone, items, shippingMethod, couponCode } = req.body;
+async function getCheckoutCoupon(code) {
+  if (!code) return null;
+  const coupon = await dbGetAsync('SELECT * FROM coupons WHERE code = ?', [String(code).trim().toUpperCase()]);
+  if (!coupon) throw new Error('Invalid coupon');
 
-  db.get('SELECT * FROM shipping_methods WHERE id = ?', [shippingMethod], (err, shipping) => {
-    if (err) return res.status(500).json({ error: err.message });
+  const today = new Date().toISOString().split('T')[0];
+  if (coupon.expiration_date && coupon.expiration_date < today) {
+    throw new Error('Coupon expired');
+  }
+  if (coupon.max_uses && coupon.uses >= coupon.max_uses) {
+    throw new Error('Coupon max uses reached');
+  }
+  return coupon;
+}
 
-    const shippingCost = shipping ? shipping.price : 5;
-    let total = 0;
-    let orderItems = [];
-    let productCount = 0;
+function getCheckoutBaseUrl(req) {
+  const configuredUrl = process.env.DOMAIN || process.env.FIGMA_PUBLIC_URL;
+  return (configuredUrl || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+}
 
-    items.forEach((item) => {
-      db.get('SELECT * FROM products WHERE id = ?', [item.id], (err, product) => {
-        if (product) {
-          total += product.price * item.quantity;
-          orderItems.push({
-            product_id: product.id,
-            product_name: product.name_en,
-            quantity: item.quantity,
-            price: product.price
-          });
-        }
+app.post('/api/create-checkout-session', async (req, res) => {
+  const { items, couponCode, shippingMethod, email, language } = req.body;
 
-        productCount++;
-        if (productCount === items.length) {
-          finalizateOrder();
-        }
+  if (!Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'No items in cart' });
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'A valid email address is required' });
+  }
+
+  try {
+    const shipping = await dbGetAsync('SELECT * FROM shipping_methods WHERE id = ?', [shippingMethod]);
+    if (!shipping) return res.status(400).json({ error: 'Invalid shipping method' });
+
+    const lineItems = [];
+    const checkoutItems = [];
+    let subtotalCents = 0;
+
+    for (const item of items) {
+      const productId = Number.parseInt(item.id, 10);
+      const quantity = Number.parseInt(item.quantity, 10);
+      if (!Number.isInteger(productId) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        return res.status(400).json({ error: 'Invalid cart item' });
+      }
+
+      const product = await dbGetAsync('SELECT * FROM products WHERE id = ?', [productId]);
+      if (!product) return res.status(404).json({ error: 'Product not found' });
+      if (Number(product.stock) < quantity) {
+        return res.status(409).json({ error: `${product.name_en} does not have enough stock` });
+      }
+
+      const unitAmount = Math.round(Number(product.price) * 100);
+      subtotalCents += unitAmount * quantity;
+      checkoutItems.push([product.id, quantity, unitAmount]);
+      lineItems.push({
+        price_data: {
+          currency: 'eur',
+          product_data: { name: product.name_en },
+          unit_amount: unitAmount
+        },
+        quantity
       });
+    }
+
+    const cartMetadata = JSON.stringify(checkoutItems);
+    if (cartMetadata.length > 500) {
+      return res.status(400).json({ error: 'Cart has too many distinct items for checkout' });
+    }
+
+    const coupon = await getCheckoutCoupon(couponCode);
+    const discounts = [];
+    if (coupon) {
+      const couponParams = {
+        duration: 'once',
+        name: coupon.code,
+        metadata: { source_coupon_id: String(coupon.id) }
+      };
+
+      if (coupon.discount_type === 'percentage') {
+        const percentOff = Number(coupon.discount_value);
+        if (!(percentOff > 0 && percentOff <= 100)) {
+          return res.status(400).json({ error: 'Invalid percentage discount' });
+        }
+        couponParams.percent_off = percentOff;
+      } else {
+        const amountOff = Math.min(Math.round(Number(coupon.discount_value) * 100), subtotalCents);
+        if (amountOff <= 0) return res.status(400).json({ error: 'Invalid fixed discount' });
+        couponParams.amount_off = amountOff;
+        couponParams.currency = 'eur';
+      }
+
+      const stripeCoupon = await stripe.coupons.create(couponParams);
+      discounts.push({ coupon: stripeCoupon.id });
+    }
+
+    const baseUrl = getCheckoutBaseUrl(req);
+    const localizedPrefix = language === 'el' ? '/el' : '';
+    const estimatedDays = Math.max(1, Number.parseInt(shipping.estimated_days, 10) || 1);
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      customer_email: email,
+      line_items: lineItems,
+      shipping_options: [{
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: {
+            amount: Math.max(0, Math.round(Number(shipping.price) * 100)),
+            currency: 'eur'
+          },
+          display_name: shipping.name,
+          delivery_estimate: {
+            minimum: { unit: 'business_day', value: estimatedDays },
+            maximum: { unit: 'business_day', value: estimatedDays }
+          }
+        }
+      }],
+      ...(discounts.length ? { discounts } : {}),
+      success_url: `${baseUrl}${localizedPrefix}/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseUrl}${localizedPrefix}/cancel`,
+      metadata: {
+        cart: cartMetadata,
+        coupon_code: coupon ? coupon.code : '',
+        shipping_method: String(shipping.id)
+      }
     });
 
-    const finalizateOrder = () => {
-      let discount = 0;
+    res.json({ url: session.url });
+  } catch (error) {
+    const clientErrors = ['Invalid coupon', 'Coupon expired', 'Coupon max uses reached'];
+    const status = clientErrors.includes(error.message) ? 400 : 500;
+    if (status === 500) console.error('Stripe checkout error:', error);
+    res.status(status).json({ error: status === 500 ? 'Unable to start secure checkout' : error.message });
+  }
+});
 
-      db.get('SELECT * FROM coupons WHERE code = ?', [couponCode], (err, coupon) => {
-        if (coupon) {
-          if (coupon.discount_type === 'percentage') {
-            discount = total * (coupon.discount_value / 100);
-          } else {
-            discount = coupon.discount_value;
-          }
+app.post('/api/process-payment', async (req, res) => {
+  const { sessionId, firstName, lastName, address, city, postalCode, country, phone } = req.body;
+  if (!sessionId) return res.status(400).json({ error: 'Missing checkout session' });
 
-          db.run('UPDATE coupons SET uses = uses + 1 WHERE id = ?', [coupon.id]);
-        }
+  try {
+    const existingOrder = await dbGetAsync('SELECT id FROM orders WHERE payment_id = ?', [sessionId]);
+    if (existingOrder) return res.json({ success: true, orderId: existingOrder.id });
 
-        const finalTotal = total - discount + shippingCost;
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (session.status !== 'complete' || !['paid', 'no_payment_required'].includes(session.payment_status)) {
+      return res.status(402).json({ error: 'Payment has not been completed' });
+    }
+    if (session.currency !== 'eur' || !Number.isInteger(session.amount_total)) {
+      return res.status(400).json({ error: 'Invalid payment session' });
+    }
 
-        const orderQuery = `INSERT INTO orders (email, total, status, payment_id, first_name, last_name, address, city, postal_code, country, phone, shipping_method_id)
-                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    let checkoutItems;
+    try {
+      checkoutItems = JSON.parse(session.metadata?.cart || '[]');
+    } catch {
+      return res.status(400).json({ error: 'Invalid checkout metadata' });
+    }
+    if (!Array.isArray(checkoutItems) || checkoutItems.length === 0) {
+      return res.status(400).json({ error: 'Checkout items are missing' });
+    }
 
-        db.run(orderQuery, [email, finalTotal, 'completed', sessionId, firstName, lastName, address, city, postalCode, country, phone, shippingMethod], function(err) {
-          if (err) {
-            return res.status(500).json({ error: err.message });
-          }
-
-          const orderId = this.lastID;
-          let itemsProcessed = 0;
-
-          orderItems.forEach((item) => {
-            const itemQuery = `INSERT INTO order_items (order_id, product_id, product_name, quantity, price) VALUES (?, ?, ?, ?, ?)`;
-            db.run(itemQuery, [orderId, item.product_id, item.product_name, item.quantity, item.price], (err) => {
-              if (err) console.error('Error inserting order item:', err);
-              itemsProcessed++;
-
-              if (itemsProcessed === orderItems.length) {
-                // Send confirmation email
-                SendOrderConfirmationEmail(email, orderId, finalTotal);
-                res.json({ success: true, orderId });
-              }
-            });
-          });
-        });
+    const orderItems = [];
+    for (const checkoutItem of checkoutItems) {
+      const [productId, quantity, unitAmount] = checkoutItem;
+      const product = await dbGetAsync('SELECT id, name_en FROM products WHERE id = ?', [productId]);
+      if (!product || !Number.isInteger(quantity) || quantity < 1 || !Number.isInteger(unitAmount)) {
+        return res.status(400).json({ error: 'Invalid checkout item' });
+      }
+      orderItems.push({
+        product_id: product.id,
+        product_name: product.name_en,
+        quantity,
+        price: unitAmount / 100
       });
-    };
-  });
+    }
+
+    const email = session.customer_details?.email || session.customer_email;
+    if (!email) return res.status(400).json({ error: 'Payment session has no customer email' });
+
+    const shippingMethod = Number.parseInt(session.metadata?.shipping_method, 10);
+    const couponCode = session.metadata?.coupon_code || '';
+    const finalTotal = session.amount_total / 100;
+
+    await dbRunAsync('BEGIN TRANSACTION');
+    try {
+      const orderQuery = `INSERT INTO orders (email, total, status, payment_id, first_name, last_name, address, city, postal_code, country, phone, shipping_method_id)
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+      const orderResult = await dbRunAsync(orderQuery, [
+        email, finalTotal, 'completed', sessionId, firstName, lastName,
+        address, city, postalCode, country, phone, shippingMethod
+      ]);
+
+      for (const item of orderItems) {
+        await dbRunAsync(
+          'INSERT INTO order_items (order_id, product_id, product_name, quantity, price) VALUES (?, ?, ?, ?, ?)',
+          [orderResult.lastID, item.product_id, item.product_name, item.quantity, item.price]
+        );
+        await dbRunAsync('UPDATE products SET stock = MAX(stock - ?, 0) WHERE id = ?', [item.quantity, item.product_id]);
+      }
+
+      if (couponCode) {
+        await dbRunAsync('UPDATE coupons SET uses = uses + 1 WHERE code = ?', [couponCode]);
+      }
+      await dbRunAsync('COMMIT');
+
+      SendOrderConfirmationEmail(email, orderResult.lastID, finalTotal);
+      res.json({ success: true, orderId: orderResult.lastID });
+    } catch (error) {
+      await dbRunAsync('ROLLBACK');
+      throw error;
+    }
+  } catch (error) {
+    if (error?.code === 'SQLITE_CONSTRAINT' && String(error.message).includes('orders.payment_id')) {
+      const existingOrder = await dbGetAsync('SELECT id FROM orders WHERE payment_id = ?', [sessionId]);
+      if (existingOrder) return res.json({ success: true, orderId: existingOrder.id });
+    }
+    console.error('Payment processing error:', error);
+    res.status(500).json({ error: 'Unable to confirm payment' });
+  }
 });
 
 // ==================== AI PRODUCT GENERATOR ====================

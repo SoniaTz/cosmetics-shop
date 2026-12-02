@@ -81,7 +81,6 @@ For Gmail:
 2. Update `.env`:
 ```env
 STRIPE_SECRET_KEY=sk_test_...
-STRIPE_PUBLIC_KEY=pk_test_...
 ```
 
 ---
