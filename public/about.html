@@ -43,111 +43,115 @@
         </div>
     </nav>
 
-    <main>
-        <div class="container about-page">
-            <h1>About Us</h1>
-            
-            <div class="about-content">
-                <section class="about-hero">
-                    <h2><i class="fa-solid fa-spa"></i> Welcome to khiones beauty</h2>
-                    <p>Your premier destination for authentic Korean cosmetics and skincare products. We are passionate about bringing the best of Korean beauty to Greece and Europe.</p>
-                </section>
+    <main class="about-page">
+        <header class="page-masthead page-masthead-about">
+            <span class="eyebrow">Our philosophy</span>
+            <h1>Beauty, selected<br>with intention.</h1>
+            <p>We bring Korea’s most thoughtful skincare rituals to Greece—authentic, effective and chosen for the skin you live in.</p>
+            <a href="/products" class="about-hero-link">Explore the collection <i class="fa-solid fa-arrow-right"></i></a>
+        </header>
 
-                <section class="about-story">
-                    <h3><i class="fa-solid fa-book"></i> Our Story</h3>
-                    <p>khiones beauty was founded with a mission to provide access to high-quality Korean skincare and cosmetics. We carefully curate our selection to bring you the latest trends and timeless classics from Korea's most trusted brands.</p>
-                    <p>Our team is dedicated to helping you achieve your skincare goals with products that combine advanced technology with natural ingredients.</p>
-                </section>
-
-                <section class="about-values">
-                    <h3><i class="fa-solid fa-heart"></i> Our Values</h3>
-                    <div class="values-grid">
-                        <div class="value-card">
-                            <i class="fa-solid fa-leaf"></i>
-                            <h4>Authenticity</h4>
-                            <p>We only sell genuine products directly from authorized distributors.</p>
-                        </div>
-                        <div class="value-card">
-                            <i class="fa-solid fa-heart"></i>
-                            <h4>Customer Care</h4>
-                            <p>Your satisfaction is our top priority. We're here to help!</p>
-                        </div>
-                        <div class="value-card">
-                            <i class="fa-solid fa-truck"></i>
-                            <h4>Fast Shipping</h4>
-                            <p>Quick and reliable delivery to your doorstep.</p>
-                        </div>
-                        <div class="value-card">
-                            <i class="fa-solid fa-star"></i>
-                            <h4>Quality</h4>
-                            <p>We handpick only the best products for your skincare routine.</p>
-                        </div>
+        <div class="container about-content">
+            <section class="about-story">
+                <div class="about-story-visual">
+                    <img src="/images/khiones-hero.png" alt="Khiones Beauty skincare collection" loading="lazy">
+                    <span class="about-image-note">Curated in Athens<br>Inspired by Seoul</span>
+                </div>
+                <div class="about-story-copy">
+                    <span class="eyebrow">The Khiones story</span>
+                    <h2>A quieter approach to better skin.</h2>
+                    <p class="about-lead">Khiones Beauty began with a simple belief: skincare should feel considered, never complicated.</p>
+                    <p>From Seoul’s pioneering laboratories to your daily ritual, we seek formulas that unite advanced Korean innovation with ingredients your skin understands. Every product earns its place through quality, authenticity and purpose.</p>
+                    <p>We are based in Athens and serve beauty enthusiasts across Greece and Europe with personal guidance, honest recommendations and care at every step.</p>
+                    <div class="about-signature">
+                        <img src="/images/khiones-mark.svg" alt="">
+                        <span>Considered beauty,<br>made personal.</span>
                     </div>
-                </section>
+                </div>
+            </section>
 
+            <section class="about-proof" aria-label="Our commitments">
+                <div><strong>100%</strong><span>Authentic products</span></div>
+                <div><strong>EU</strong><span>Carefully delivered</span></div>
+                <div><strong>1:1</strong><span>Personal guidance</span></div>
+                <div><strong>K-Beauty</strong><span>Expert curation</span></div>
+            </section>
+
+            <section class="about-values">
+                <div class="about-section-heading">
+                    <span class="eyebrow">What guides us</span>
+                    <h2>Our standards are part<br>of every ritual.</h2>
+                </div>
+                <div class="values-grid">
+                    <article class="value-card">
+                        <span class="value-number">01</span>
+                        <i class="fa-solid fa-certificate"></i>
+                        <h3>Authenticity</h3>
+                        <p>Only genuine products sourced through trusted and authorized distribution partners.</p>
+                    </article>
+                    <article class="value-card">
+                        <span class="value-number">02</span>
+                        <i class="fa-solid fa-flask"></i>
+                        <h3>Discernment</h3>
+                        <p>We look beyond trends to select formulas with thoughtful ingredients and proven performance.</p>
+                    </article>
+                    <article class="value-card">
+                        <span class="value-number">03</span>
+                        <i class="fa-regular fa-heart"></i>
+                        <h3>Human care</h3>
+                        <p>Warm, knowledgeable support to help you build a ritual that feels entirely your own.</p>
+                    </article>
+                    <article class="value-card">
+                        <span class="value-number">04</span>
+                        <i class="fa-solid fa-box"></i>
+                        <h3>Every detail</h3>
+                        <p>From careful packing to reliable delivery, each order is handled with intention.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-service">
+                <div>
+                    <span class="eyebrow">Here when you need us</span>
+                    <h2>Everything you need to shop with confidence.</h2>
+                </div>
+                <a href="/contact">Speak with our team <i class="fa-solid fa-arrow-right"></i></a>
+            </section>
+
+            <div class="about-policies">
                 <section class="about-shipping" id="shipping">
-                    <h3><i class="fa-solid fa-truck"></i> Shipping Information <button class="shipping-toggle" onclick="toggleShipping()"><i class="fa-solid fa-angle-down"></i></button></h3>
-                    <div class="shipping-info" id="shipping-info" style="display: none;">
-                        <div class="shipping-item">
-                            <h4>Standard Shipping</h4>
-                            <p>Delivery within 3-5 business days. Free for orders over €50.</p>
-                        </div>
-                        <div class="shipping-item">
-                            <h4>Express Shipping</h4>
-                            <p>Delivery within 1-2 business days. Additional fee applies.</p>
-                        </div>
-                        <div class="shipping-item">
-                            <h4>International Shipping</h4>
-                            <p>Available to select European countries. Delivery within 7-14 business days.</p>
-                        </div>
-                        <div class="shipping-item">
-                            <h4>Free Shipping</h4>
-                            <p>Enjoy free standard shipping on all orders over €50 within Greece.</p>
-                        </div>
+                    <button class="about-policy-trigger" type="button" aria-expanded="false" aria-controls="shipping-info" onclick="toggleShipping()">
+                        <span><small>01</small> Shipping information</span><i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="shipping-info about-policy-panel" id="shipping-info" hidden>
+                        <div class="shipping-item"><h4>Standard shipping</h4><p>Delivery within 3–5 business days. Complimentary for orders over €50 within Greece.</p></div>
+                        <div class="shipping-item"><h4>Express shipping</h4><p>Delivery within 1–2 business days. An additional fee is calculated at checkout.</p></div>
+                        <div class="shipping-item"><h4>European delivery</h4><p>Available to selected European countries, with delivery typically within 7–14 business days.</p></div>
+                        <div class="shipping-item"><h4>Order care</h4><p>Every order is carefully packed and tracking details are sent as soon as it leaves us.</p></div>
                     </div>
                 </section>
 
                 <section class="about-privacy" id="privacy">
-                    <h3><i class="fa-solid fa-shield-halved"></i> Privacy Policy <button class="shipping-toggle" onclick="togglePrivacy()"><i class="fa-solid fa-angle-down"></i></button></h3>
-                    <div class="privacy-info" id="privacy-info" style="display: none;">
-                        <div class="privacy-item">
-                            <h4>Information We Collect</h4>
-                            <p>We collect personal information such as name, email address, phone number, and shipping address when you place an order.</p>
-                        </div>
-                        <div class="privacy-item">
-                            <h4>How We Use Your Information</h4>
-                            <p>Your information is used to process orders, communicate with you about your purchases, and improve our services.</p>
-                        </div>
-                        <div class="privacy-item">
-                            <h4>Data Protection</h4>
-                            <p>We implement security measures to protect your personal information against unauthorized access.</p>
-                        </div>
-                        <div class="privacy-item">
-                            <h4>Your Rights</h4>
-                            <p>You have the right to access, correct, or delete your personal information. Contact us for any privacy-related requests.</p>
-                        </div>
+                    <button class="about-policy-trigger" type="button" aria-expanded="false" aria-controls="privacy-info" onclick="togglePrivacy()">
+                        <span><small>02</small> Privacy policy</span><i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="privacy-info about-policy-panel" id="privacy-info" hidden>
+                        <div class="privacy-item"><h4>Information we collect</h4><p>We collect the contact and delivery details required to complete your order and support your experience.</p></div>
+                        <div class="privacy-item"><h4>How we use it</h4><p>Your information helps us process purchases, communicate order updates and improve our services.</p></div>
+                        <div class="privacy-item"><h4>Data protection</h4><p>Appropriate safeguards are used to protect personal information from unauthorized access.</p></div>
+                        <div class="privacy-item"><h4>Your rights</h4><p>You may request access, correction or deletion of your personal information by contacting our team.</p></div>
                     </div>
                 </section>
 
                 <section class="about-terms" id="terms">
-                    <h3><i class="fa-solid fa-file-contract"></i> Terms & Conditions <button class="shipping-toggle" onclick="toggleTerms()"><i class="fa-solid fa-angle-down"></i></button></h3>
-                    <div class="terms-info" id="terms-info" style="display: none;">
-                        <div class="terms-item">
-                            <h4>Acceptance of Terms</h4>
-                            <p>By accessing and using our website, you accept and agree to be bound by the terms and provision of this agreement.</p>
-                        </div>
-                        <div class="terms-item">
-                            <h4>Product Information</h4>
-                            <p>We strive to provide accurate product descriptions and pricing. However, we reserve the right to correct any errors.</p>
-                        </div>
-                        <div class="terms-item">
-                            <h4>Order Policy</h4>
-                            <p>All orders are subject to availability. We reserve the right to refuse or cancel any order.</p>
-                        </div>
-                        <div class="terms-item">
-                            <h4>Returns & Refunds</h4>
-                            <p>Please refer to our return policy for information on returns and refunds.</p>
-                        </div>
+                    <button class="about-policy-trigger" type="button" aria-expanded="false" aria-controls="terms-info" onclick="toggleTerms()">
+                        <span><small>03</small> Terms &amp; conditions</span><i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="terms-info about-policy-panel" id="terms-info" hidden>
+                        <div class="terms-item"><h4>Acceptance of terms</h4><p>By using this website, you agree to the terms that govern access to our services and products.</p></div>
+                        <div class="terms-item"><h4>Product information</h4><p>We work to keep descriptions and prices accurate and reserve the right to correct unintended errors.</p></div>
+                        <div class="terms-item"><h4>Order policy</h4><p>Orders remain subject to availability and may be refused or cancelled when fulfilment is not possible.</p></div>
+                        <div class="terms-item"><h4>Returns &amp; refunds</h4><p>Contact our team for guidance on return eligibility, process and applicable refund conditions.</p></div>
                     </div>
                 </section>
             </div>
@@ -222,40 +226,24 @@
         }
         updateCartCount();
 
-        function toggleShipping() {
-            const shippingInfo = document.getElementById('shipping-info');
-            const toggleBtn = document.querySelector('.shipping-toggle i');
-            if (shippingInfo.style.display === 'none') {
-                shippingInfo.style.display = 'grid';
-                toggleBtn.className = 'fa-solid fa-angle-up';
-            } else {
-                shippingInfo.style.display = 'none';
-                toggleBtn.className = 'fa-solid fa-angle-down';
-            }
+        function toggleAboutPanel(sectionId, panelId) {
+            const section = document.getElementById(sectionId);
+            const panel = document.getElementById(panelId);
+            const button = section.querySelector('.about-policy-trigger');
+            const icon = button.querySelector('i');
+            const willOpen = panel.hidden;
+            panel.hidden = !willOpen;
+            button.setAttribute('aria-expanded', String(willOpen));
+            icon.className = willOpen ? 'fa-solid fa-minus' : 'fa-solid fa-plus';
         }
 
-        function togglePrivacy() {
-            const privacyInfo = document.getElementById('privacy-info');
-            const toggleBtn = document.querySelector('.about-privacy .shipping-toggle i');
-            if (privacyInfo.style.display === 'none') {
-                privacyInfo.style.display = 'grid';
-                toggleBtn.className = 'fa-solid fa-angle-up';
-            } else {
-                privacyInfo.style.display = 'none';
-                toggleBtn.className = 'fa-solid fa-angle-down';
-            }
-        }
+        function toggleShipping() { toggleAboutPanel('shipping', 'shipping-info'); }
+        function togglePrivacy() { toggleAboutPanel('privacy', 'privacy-info'); }
+        function toggleTerms() { toggleAboutPanel('terms', 'terms-info'); }
 
-        function toggleTerms() {
-            const termsInfo = document.getElementById('terms-info');
-            const toggleBtn = document.querySelector('.about-terms .shipping-toggle i');
-            if (termsInfo.style.display === 'none') {
-                termsInfo.style.display = 'grid';
-                toggleBtn.className = 'fa-solid fa-angle-up';
-            } else {
-                termsInfo.style.display = 'none';
-                toggleBtn.className = 'fa-solid fa-angle-down';
-            }
+        const hashSection = window.location.hash ? document.querySelector(window.location.hash) : null;
+        if (hashSection && hashSection.querySelector('.about-policy-trigger')) {
+            hashSection.querySelector('.about-policy-trigger').click();
         }
     </script>
 </body>
