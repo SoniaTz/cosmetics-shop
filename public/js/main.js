@@ -206,3 +206,164 @@ function toggleWishlist(productId) {
   saveWishlist(wishlist);
   updateWishlistUI();
 }
+
+// Shared premium storefront enhancements.
+// This layer intentionally preserves every existing commerce hook and only
+// enriches page structure, accessibility, and presentation.
+document.addEventListener('DOMContentLoaded', () => {
+  const isGreek = document.documentElement.lang === 'el' || window.location.pathname.startsWith('/el');
+  const copy = isGreek ? {
+    announcement: 'Δωρεάν αποστολή στην Ελλάδα για αγορές άνω των €60',
+    announcementLink: 'Ανακαλύψτε τη συλλογή',
+    shopEyebrow: 'THE KHIONES EDIT',
+    shopTitle: 'Η συλλογή',
+    shopText: 'Προηγμένες φόρμουλες, αισθησιακές υφές και καθημερινά rituals επιλεγμένα για πραγματικά αποτελέσματα.',
+    wishlistEyebrow: 'YOUR PRIVATE EDIT',
+    wishlistTitle: 'Αγαπημένα',
+    wishlistText: 'Όλα όσα ξεχωρίσατε, συγκεντρωμένα σε ένα μέρος.',
+    cartEyebrow: 'YOUR RITUAL',
+    cartText: 'Ελέγξτε τις επιλογές σας και ολοκληρώστε το ritual σας.',
+    checkoutEyebrow: 'SECURE CHECKOUT',
+    checkoutText: 'Γρήγορη, ασφαλής ολοκλήρωση με προστατευμένες πληρωμές.',
+    profileEyebrow: 'MY KHIONES',
+    profileText: 'Το προσωπικό σας beauty space, οι παραγγελίες και οι προτιμήσεις σας.',
+    aboutEyebrow: 'OUR PHILOSOPHY',
+    contactEyebrow: 'AT YOUR SERVICE',
+    trustOne: 'Αυθεντικά προϊόντα',
+    trustTwo: 'Ασφαλείς πληρωμές',
+    trustThree: 'Αποστολή σε 24 ώρες',
+    trustFour: 'Προσωπική υποστήριξη',
+    newsletterTitle: 'Η ομορφιά, στο inbox σας.',
+    newsletterText: 'Νέα προϊόντα, συμβουλές ειδικών και ιδιωτικές προσφορές. Μόνο όσα αξίζουν.',
+    subscribe: 'Γίνετε μέλος'
+  } : {
+    announcement: 'Complimentary delivery in Greece on orders over €60',
+    announcementLink: 'Discover the collection',
+    shopEyebrow: 'THE KHIONES EDIT',
+    shopTitle: 'The collection',
+    shopText: 'Future-facing formulas, sensorial textures, and daily rituals selected for visible results.',
+    wishlistEyebrow: 'YOUR PRIVATE EDIT',
+    wishlistTitle: 'The wishlist',
+    wishlistText: 'Everything that caught your eye, considered and collected in one place.',
+    cartEyebrow: 'YOUR RITUAL',
+    cartText: 'Review your selections and complete your ritual.',
+    checkoutEyebrow: 'SECURE CHECKOUT',
+    checkoutText: 'A fast, protected checkout with secure payment processing.',
+    profileEyebrow: 'MY KHIONES',
+    profileText: 'Your personal beauty space, orders, delivery details, and preferences.',
+    aboutEyebrow: 'OUR PHILOSOPHY',
+    contactEyebrow: 'AT YOUR SERVICE',
+    trustOne: 'Authentic products',
+    trustTwo: 'Secure payments',
+    trustThree: '24-hour dispatch',
+    trustFour: 'Personal guidance',
+    newsletterTitle: 'Good skin, delivered.',
+    newsletterText: 'New launches, expert notes, and private offers. No noise, just the good stuff.',
+    subscribe: 'Join the list'
+  };
+
+  if (!document.querySelector('.announcement-bar') && !document.querySelector('.admin-page')) {
+    const bar = document.createElement('div');
+    bar.className = 'announcement-bar';
+    bar.innerHTML = `<p>${copy.announcement}</p><a href="${isGreek ? '/el/products' : '/products'}">${copy.announcementLink} <i class="fa-solid fa-arrow-right"></i></a>`;
+    document.body.prepend(bar);
+  }
+
+  const pageConfigs = [
+    ['.products-page', copy.shopEyebrow, copy.shopTitle, copy.shopText, 'catalog'],
+    ['.wishlist-page', copy.wishlistEyebrow, copy.wishlistTitle, copy.wishlistText, 'wishlist'],
+    ['.cart-page', copy.cartEyebrow, null, copy.cartText, 'cart'],
+    ['.checkout-page', copy.checkoutEyebrow, null, copy.checkoutText, 'checkout'],
+    ['.profile-page', copy.profileEyebrow, null, copy.profileText, 'profile'],
+    ['.about-page', copy.aboutEyebrow, null, '', 'about'],
+    ['.contact-page', copy.contactEyebrow, null, '', 'contact']
+  ];
+
+  pageConfigs.forEach(([selector, eyebrow, title, text, type]) => {
+    const page = document.querySelector(selector);
+    if (!page || page.querySelector('.page-masthead')) return;
+    const existingHeading = page.querySelector(':scope > h1, .profile-container > h1, .about-hero h1');
+    const masthead = document.createElement('header');
+    masthead.className = `page-masthead page-masthead-${type}`;
+    masthead.innerHTML = `
+      <span class="eyebrow">${eyebrow}</span>
+      <h1>${title || (existingHeading ? existingHeading.textContent : '')}</h1>
+      ${text ? `<p>${text}</p>` : ''}
+    `;
+    page.prepend(masthead);
+    if (existingHeading) existingHeading.classList.add('visually-replaced-heading');
+  });
+
+  const productsPage = document.querySelector('.products-page');
+  if (productsPage && !productsPage.querySelector('.catalog-toolbar')) {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'catalog-toolbar';
+    const search = productsPage.querySelector('.search-box-wrapper');
+    const filter = productsPage.querySelector('#filter-toggle');
+    const sortIcon = productsPage.querySelector('i[onclick="toggleSortOptions()"]');
+    [search, filter, sortIcon].forEach(element => element && toolbar.appendChild(element));
+    const section = productsPage.querySelector('.products-section');
+    productsPage.insertBefore(toolbar, section);
+    const searchInput = document.getElementById('search-input-top');
+    if (searchInput) searchInput.setAttribute('aria-label', isGreek ? 'Αναζήτηση προϊόντων' : 'Search products');
+    if (filter) filter.setAttribute('aria-label', isGreek ? 'Φίλτρα προϊόντων' : 'Product filters');
+    if (sortIcon) {
+      sortIcon.classList.add('sort-icon-btn');
+      sortIcon.setAttribute('role', 'button');
+      sortIcon.setAttribute('tabindex', '0');
+      sortIcon.setAttribute('aria-label', isGreek ? 'Ταξινόμηση προϊόντων' : 'Sort products');
+    }
+  }
+
+  const progressTarget = document.querySelector('.cart-page, .checkout-page');
+  if (progressTarget && !progressTarget.querySelector('.checkout-progress')) {
+    const active = progressTarget.classList.contains('checkout-page') ? 2 : 1;
+    const labels = isGreek ? ['Καλάθι', 'Στοιχεία', 'Ολοκλήρωση'] : ['Bag', 'Details', 'Complete'];
+    const progress = document.createElement('ol');
+    progress.className = 'checkout-progress';
+    progress.innerHTML = labels.map((label, index) => `<li class="${index < active ? 'complete' : index === active ? 'active' : ''}"><span>${index + 1}</span>${label}</li>`).join('');
+    progressTarget.querySelector('.page-masthead')?.appendChild(progress);
+  }
+
+  const newsletter = document.querySelector('.newsletter');
+  if (newsletter) {
+    const heading = newsletter.querySelector('h2');
+    const subtitle = newsletter.querySelector('.newsletter-subtitle');
+    const button = newsletter.querySelector('button');
+    if (heading) heading.textContent = copy.newsletterTitle;
+    if (subtitle) subtitle.textContent = copy.newsletterText;
+    if (button) button.textContent = copy.subscribe;
+  }
+
+  if (newsletter && !document.querySelector('.trust-rail')) {
+    const trust = document.createElement('section');
+    trust.className = 'trust-rail';
+    trust.innerHTML = `<div class="container">
+      <div><i class="fa-solid fa-certificate"></i><span>${copy.trustOne}</span></div>
+      <div><i class="fa-solid fa-shield-halved"></i><span>${copy.trustTwo}</span></div>
+      <div><i class="fa-solid fa-box"></i><span>${copy.trustThree}</span></div>
+      <div><i class="fa-regular fa-comments"></i><span>${copy.trustFour}</span></div>
+    </div>`;
+    newsletter.before(trust);
+  }
+
+  document.querySelectorAll('img').forEach((image) => {
+    if (!image.closest('.hero')) image.loading = 'lazy';
+    image.decoding = 'async';
+  });
+
+  document.querySelectorAll('.product-card, .value-card, .contact-card, .profile-section').forEach((card) => card.classList.add('reveal-item'));
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal-item').forEach((item) => observer.observe(item));
+  } else {
+    document.querySelectorAll('.reveal-item').forEach((item) => item.classList.add('is-visible'));
+  }
+});
